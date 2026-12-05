@@ -222,10 +222,22 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
               常見問題
             </a>
           </div>
-          <div className="md:col-span-4 flex flex-col gap-2.5">
+          <div className="md:col-span-4 flex flex-col gap-2">
             <h3 className="font-label text-label-lg text-light-inverse-on-surface">門市自取及聯絡</h3>
             <p className="font-body text-body-md text-light-inverse-on-surface">
-              電話／WhatsApp：6536 1497
+              聯絡人：張生｜電話／WhatsApp：6536 1497
+            </p>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              電郵：
+              <a
+                href="mailto:Jimmycheung@yummykinghk.com"
+                className="underline hover:text-gold-tint"
+              >
+                Jimmycheung@yummykinghk.com
+              </a>
+            </p>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              門市營業時間：10:00 AM – 8:00 PM
             </p>
             <p className="font-body text-body-md text-light-inverse-on-surface">
               屯門富泰商場 206 鋪
@@ -268,10 +280,12 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="立即 WhatsApp 6536 1497"
-        className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg border border-white/25 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap"
+        className="fixed bottom-3 left-3 md:bottom-5 md:left-5 z-40 inline-flex items-center gap-1.5 h-9 md:h-10 px-3 md:px-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg border border-white/25 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap"
       >
-        <WhatsAppLogo className="w-5 h-5 shrink-0" />
-        <span className="font-label text-label-lg tabular-nums">WhatsApp 6536 1497</span>
+        <WhatsAppLogo className="w-4 h-4 shrink-0" />
+        <span className="font-label text-[12px] md:text-[13px] font-medium leading-none tabular-nums">
+          WhatsApp 6536 1497
+        </span>
       </a>
     </div>
   );

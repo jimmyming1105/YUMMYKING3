@@ -72,8 +72,8 @@ export const PRODUCTS: Product[] = [
     packLabel: 'HK$46.00／磅｜單件獨立包裝',
     pieceCount: '1 磅約 33 粒（±2 粒左右）',
     spec: '單件透明獨立包裝・HK$46.00／磅（1 磅約 33 粒 ±2 粒）',
-    allergen: '角仔含有花生，敏感者留意',
-    desc: '經典花生芝麻角仔，單件獨立密封包裝衛生方便，適合學校、幼稚園及社區中心按人頭派發。',
+    allergen: '角仔內含有花生，敏感者請留意',
+    desc: '經典花生芝麻角仔，單件獨立密封包裝衛生方便，適合學校、幼稚園及社區中心按人頭派發。角仔內含有花生。',
     uses: ['school', 'community'],
   },
   {
@@ -177,6 +177,7 @@ export interface HomeModalEntry {
   pack: string;
   img: string;
   desc: string;
+  allergen?: string;
 }
 
 export const HOME_POPULAR_MODAL_DATA: Record<string, HomeModalEntry> = {
@@ -185,7 +186,8 @@ export const HOME_POPULAR_MODAL_DATA: Record<string, HomeModalEntry> = {
     title: '獨立包裝角仔（花生芝麻）',
     pack: 'HK$46.00／磅｜1 磅約 33 粒（±2 粒）',
     img: PRODUCTS[0].img,
-    desc: '經典花生芝麻角仔，單件獨立密封包裝衛生方便，適合學校及社區機構按人頭派發。角仔含有花生，敏感者留意。',
+    desc: '經典花生芝麻角仔，單件獨立密封包裝衛生方便，適合學校及社區機構按人頭派發。角仔內含有花生，敏感者留意。',
+    allergen: '角仔內含有花生，敏感者請留意',
   },
   'siu-hau-jou': {
     key: 'siu-hau-jou',
@@ -193,6 +195,7 @@ export const HOME_POPULAR_MODAL_DATA: Record<string, HomeModalEntry> = {
     pack: 'HK$46.00／磅｜1 磅約 42 粒（±2 粒）',
     img: PRODUCTS[1].img,
     desc: '傳統白芝麻笑口棗，單件獨立包裝，適合新春聚會、長者茶聚及校園分享。笑口棗有白芝麻，敏感者留意。',
+    allergen: '笑口棗含有白芝麻，敏感者請留意',
   },
   'chinese-candy': {
     key: 'chinese-candy',
@@ -230,11 +233,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: '3. 食物成分及致敏原資料？',
-    a: '角仔含有花生，笑口棗含有白芝麻，敏感者請特別留意；其他詳細成分資料可向我們查詢。',
+    a: '角仔內含有花生，笑口棗含有白芝麻，對花生或芝麻敏感者請特別留意；其他詳細成分資料可向我們查詢。',
   },
   {
-    q: '4. 保質期及儲存方式？',
-    a: '保質期一般為約半年；請存放於陰涼乾爽處，避免陽光直射及高溫潮濕環境。',
+    q: '4. 食用期限、保質期及儲存方式？',
+    a: '由送貨到地址日起計 3 個月內食用最佳（一般保質期約半年）；請存放於陰涼乾爽處，避免陽光直射及高溫潮濕環境。',
   },
   {
     q: '5. 截單日期？',
@@ -242,7 +245,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: '6. 取貨或送貨安排？',
-    a: '買滿 HK$500 可享順豐免費送貨，未滿 HK$500 運費順豐到付。亦可於我們 3 間實體門市自取（屯門富泰商場 206 鋪、天水圍天澤商場 G10 鋪、天水圍天耀商場 LG09 鋪）。',
+    a: '買滿 HK$500 可享順豐免費送貨，未滿 HK$500 運費順豐到付。亦可於我們 3 間實體門市自取（屯門富泰商場 206 鋪、天水圍天澤商場 G10 鋪、天水圍天耀商場 LG09 鋪，門市營業時間：10:00 AM – 8:00 PM）。',
   },
   {
     q: '7. 正式報價單及收據？',

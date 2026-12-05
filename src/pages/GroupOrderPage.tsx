@@ -753,9 +753,31 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                   call
                 </span>
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-label text-label-lg text-light-on-surface">致電查詢</span>
+                  <span className="font-label text-label-lg text-light-on-surface">
+                    致電查詢（聯絡人：張生）
+                  </span>
                   <span className="font-body text-body-md text-light-on-surface-variant tabular-nums">
                     6536 1497
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href="mailto:Jimmycheung@yummykinghk.com"
+                className="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3 hover:border-light-primary transition-colors"
+              >
+                <span
+                  className="material-symbols-outlined text-[24px] text-light-primary shrink-0"
+                  aria-hidden="true"
+                >
+                  mail
+                </span>
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-label text-label-lg text-light-on-surface">
+                    電郵查詢（聯絡人：張生）
+                  </span>
+                  <span className="font-body text-body-md text-light-on-surface-variant break-all">
+                    Jimmycheung@yummykinghk.com
                   </span>
                 </div>
               </a>
@@ -770,6 +792,9 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                 <div className="flex flex-col gap-1">
                   <span className="font-label text-label-lg text-light-on-surface">
                     門市自取地點（3 間分店）
+                  </span>
+                  <span className="font-label text-label-sm text-light-primary">
+                    門市時間：10:00 AM – 8:00 PM
                   </span>
                   {STORES.map((store) => (
                     <span key={store} className="font-body text-body-md text-light-on-surface-variant">

@@ -28,6 +28,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       pack: item.pack,
       img: item.img,
       desc: item.desc,
+      allergen: item.allergen,
     });
   };
 
@@ -237,10 +238,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="bg-light-surface-container-low border border-light-outline-variant rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <span className="font-label text-label-lg text-light-on-surface">
-                門市自取地點（3 間分店）｜聯絡電話／WhatsApp：6536 1497
+                門市自取地點（3 間分店）｜聯絡人：張生 ・ 電話／WhatsApp：6536 1497
               </span>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                屯門富泰商場 206 鋪 ・ 天水圍天澤商場 G10 鋪 ・ 天水圍天耀商場 LG09 鋪
+                屯門富泰商場 206 鋪 ・ 天水圍天澤商場 G10 鋪 ・ 天水圍天耀商場 LG09 鋪（門市時間：10:00 AM – 8:00 PM）
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                電郵查詢：
+                <a
+                  href="mailto:Jimmycheung@yummykinghk.com"
+                  className="text-light-primary hover:underline"
+                >
+                  Jimmycheung@yummykinghk.com
+                </a>
               </p>
               <p className="font-label text-label-sm text-light-primary">
                 送貨安排：買滿 HK$500 順豐免費送貨，未滿 HK$500 運費順豐到付
@@ -362,7 +372,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   獨立包裝角仔（花生芝麻）
                 </h3>
                 <p className="font-body text-body-md text-light-on-surface-variant flex-1">
-                  1 磅約 33 粒（±2 粒），獨立密封包裝。角仔含有花生，敏感者留意。
+                  1 磅約 33 粒（±2 粒），獨立密封包裝。角仔內含有花生，敏感者留意。
                 </p>
                 <button
                   type="button"

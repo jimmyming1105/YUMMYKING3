@@ -105,32 +105,36 @@ export function ProductModal({
               </div>
               <div className="flex justify-between gap-4">
                 <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
-                  保質期及儲存方式
+                  食用期限及儲存方式
                 </span>
                 <span className="font-body text-body-md text-light-on-surface text-right">
-                  約半年（存放於陰涼處，避免陽光直射）
+                  由送貨到地址計 3 個月內最佳（保質期約半年，陰涼處存放）
                 </span>
               </div>
             </div>
           ) : (
             <div className="bg-light-surface-container-low rounded p-4 grid grid-cols-1 gap-2">
               <div className="flex justify-between gap-4">
-                <span className="font-label text-label-sm text-light-on-surface-variant">
+                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
                   最低訂購量
                 </span>
-                <span className="font-body text-body-md">請向我們查詢</span>
+                <span className="font-body text-body-md text-right">請向我們查詢</span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="font-label text-label-sm text-light-on-surface-variant">
+                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
                   成分及致敏原
                 </span>
-                <span className="font-body text-body-md">資料由商戶確認後提供</span>
+                <span className="font-body text-body-md text-right">
+                  {content.allergen || '資料由商戶確認後提供'}
+                </span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="font-label text-label-sm text-light-on-surface-variant">
-                  保質期及儲存
+                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                  食用期限及儲存
                 </span>
-                <span className="font-body text-body-md">約半年（陰涼處存放，避免陽光直射）</span>
+                <span className="font-body text-body-md text-right">
+                  由送貨到地址計 3 個月內最佳（保質期約半年，陰涼處存放）
+                </span>
               </div>
             </div>
           )}
