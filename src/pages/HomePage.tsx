@@ -294,7 +294,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               歷來團體送貨及活動實況
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              實際原箱獨立裝備貨、合樣版單據、專車送貨及學校與社區機構派發紀錄。
+              實際原箱獨立裝備貨、合樣版單據、順豐運送及學校與社區機構派發紀錄。
             </p>
           </div>
 

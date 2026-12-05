@@ -47,8 +47,8 @@ export const DELIVERY_RECORDS = [
   {
     id: 'record-van',
     img: 'https://lh3.googleusercontent.com/aida/ALJJyrCiL0u3SPYLdTzSvtemFNjT19qW3XFQXkjASrCo8Lg9zQJYjFfjLrOsyq0sbcMDPhn4z9UxYK382uHMxYg8-qXlPFZzdvfj0Pz1-j2_4a70wHHYMYkTZl7NSRJa88sPj869IFaV_dLpOAKlu5mPw_7t4srwRx7u3i1WTuWN21ztkFJlTznmpndfXJzNYcfN1ux68AmNIkPLKZP8dJk1M_UAcv4k6Lay6urexdt04Wkh-xqcvz7-rJ-6sKM',
-    alt: '專車送貨直達香港社區及機構門口',
-    title: '專車送貨及順豐寄送',
+    alt: '順豐運送直達香港社區及機構門口',
+    title: '順豐運送，最快第2日到貨',
     desc: '按活動日期準時配送至學校、社福機構或社區中心。',
   },
   {
