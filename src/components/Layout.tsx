@@ -35,7 +35,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
 
       {/* Shared Header */}
       <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 min-h-[72px] py-2.5 flex items-center justify-between gap-4">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 min-h-[80px] py-1.5 flex items-center justify-between gap-4">
           <a
             href="/"
             onClick={(e) => handleNavClick(e, 'home')}
@@ -44,7 +44,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
             <ResilientImage
               src={BRAND_LOGO_URL}
               alt="御品味零食店"
-              className="h-11 w-auto object-contain"
+              className="h-14 sm:h-16 md:h-[72px] w-auto object-contain"
             />
             <span className="font-headline text-title-lg text-light-on-surface hidden sm:inline whitespace-nowrap">
               御品味零食店
@@ -177,11 +177,11 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
       <footer className="bg-light-inverse-surface text-light-inverse-on-surface pt-12 pb-20">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 flex flex-col gap-3">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <ResilientImage
                 src={BRAND_LOGO_URL}
                 alt="御品味零食店"
-                className="h-10 w-auto object-contain bg-light-surface-container-lowest px-2 py-0.5 rounded"
+                className="h-16 sm:h-20 w-auto object-contain bg-light-surface-container-lowest px-3.5 py-2 rounded-md"
               />
               <span className="font-headline text-title-lg text-light-inverse-on-surface">
                 御品味零食店

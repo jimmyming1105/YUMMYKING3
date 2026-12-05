@@ -20,8 +20,7 @@ export interface Product {
   uses: UseCase[];
 }
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4';
+export const BRAND_LOGO_URL = '/assets/aistudio/yummyking_logo_v2.png';
 
 export const HERO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrAjWJv-PhcbvtYJZhoBx-aLSRdLofqLNOgUywyPk8hBFtAVlFrVRS3ZqFUaIjIhU3VZodbESoCFDjz-S4suLtPgAMrKSU_Jaus-R4uZ74HOOw5A-aHn2NHblp1vOtr_US7vrK81R0nndz8igcYuH73O8LpSdRUnWmEmd6_Nw1O_JBaHQ5dvOvWJb7ASmzRylUQqBGmDB-5v0HI5mnEqMdbyEzMFOG7yK-3YG9Wxh_ScNZQVTTT4qARCtz4X1JyLjw';
