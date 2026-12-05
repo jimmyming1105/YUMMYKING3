@@ -108,7 +108,7 @@ export function ProductModal({
                   保質期及儲存方式
                 </span>
                 <span className="font-body text-body-md text-light-on-surface text-right">
-                  資料由商戶確認後填寫
+                  約半年（存放於陰涼處，避免陽光直射）
                 </span>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function ProductModal({
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   保質期及儲存
                 </span>
-                <span className="font-body text-body-md">請向我們查詢</span>
+                <span className="font-body text-body-md">約半年（陰涼處存放，避免陽光直射）</span>
               </div>
             </div>
           )}
