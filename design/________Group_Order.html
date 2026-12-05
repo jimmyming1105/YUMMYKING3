@@ -1,0 +1,738 @@
+<!DOCTYPE html><html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>團體訂購及查詢｜御品味零食店</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="68bd230d48d55932===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#C9973B',
+        'gold-tint': '#FFEED9',
+        'crimson-brand': '#9E1B24',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7E5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED9',
+        'light-on-secondary-container': '#5F4100',
+        'light-tertiary': '#003F52',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F4FF',
+        'light-on-tertiary-container': '#003545',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FEDAD8',
+        'light-on-surface-variant': '#59413F',
+        'light-outline': '#8D706E',
+        'light-outline-variant': '#E1BFBC',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB3AF',
+        'dark-primary': '#FFB3AF',
+        'dark-on-primary': '#68000E',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFAFAB',
+        'dark-secondary': '#F4BE5E',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#8A6000',
+        'dark-on-secondary-container': '#FFE4BE',
+        'dark-tertiary': '#8FCFEC',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#005871',
+        'dark-on-tertiary-container': '#8CCDE9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#59413F',
+        'dark-on-surface-variant': '#E1BFBC',
+        'dark-outline': '#A88987',
+        'dark-outline-variant': '#59413F',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#B12A30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif TC"', 'sans-serif'],
+        'headline': ['"Noto Serif TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '46px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-light-primary text-light-on-primary px-4 py-2 text-center">
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        賀年團體訂購查詢｜御品味零食店 20 年香港實體老店・支援學校及社區機構報價
+      </p>
+    </div>
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-6 h-18 py-2.5 flex items-center justify-between gap-4">
+        <a href="../home-c/HomeOptionC.html" class="flex items-center gap-3 shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4" alt="御品味零食店" class="h-11 w-auto object-contain" data-stitch-original-src="ac750a5322b09e74===../../uploads/yummykinglogo-71ddef.jpg">
+          <span class="font-headline text-title-lg text-light-on-surface hidden sm:inline" data-design-text-token="title-lg">御品味零食店</span>
+        </a>
+
+        <nav aria-label="主導覽列" class="hidden md:flex items-center gap-7">
+          <a href="../home-c/HomeOptionC.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">首頁</a>
+          <a href="../products/ProductCatalog.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">產品一覽</a>
+          <a href="GroupOrderInquiry.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">團體訂購</a>
+          <a href="../home-c/HomeOptionC.html#faq" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">常見問題</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="GroupOrderInquiry.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">索取報價</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-4">
+        <nav class="flex flex-col gap-2">
+          <a href="../home-c/HomeOptionC.html" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">首頁</a>
+          <a href="../products/ProductCatalog.html" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">產品一覽</a>
+          <a href="GroupOrderInquiry.html" class="px-3 py-2.5 rounded bg-light-surface-container-low font-label text-label-lg text-light-primary">團體訂購</a>
+          <a href="../home-c/HomeOptionC.html#faq" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">常見問題</a>
+          <a href="GroupOrderInquiry.html" class="mt-2 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">索取報價</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Inner Banner -->
+      <section class="relative border-b border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB564GVWzJZUQ1wEHDKj3tEbAUWTItOdWBToT1fsasKZNlmfcici1D9YoIEeq8zVNjPIoM2J6zZUWHCNIpjRnai0cs_USi55InGWBls6ABte8eWdphncTtFeazyOrIf_hXJDyet7iseHQdEPm68avUiEkaulS8VFbZaFaiym2AtwngSfcdRBkuMGWGeOilEG-H5CfsBoEZ9rxkp3ykgz5e3OtRnCCo3FZ6i8iYqh3UBxd3hpUnVYHa_7Dlij42C" alt class="absolute inset-0 w-full h-full object-cover opacity-30" aria-hidden="true" data-stitch-original-src="a754072fab2de7c8===../../images/inner_banner_snacks.jpg">
+        <div class="relative bg-light-surface/80">
+          <div class="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-12 flex flex-col gap-3">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">GROUP ORDER INQUIRY</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">
+              索取團體訂購報價
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl" data-design-text-token="body-lg">
+              請填寫機構及活動資料，預計數量如尚未確定可選擇「未確定」，我們將按您的需要回覆報價單。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Form + Direct Contact Sidebar -->
+      <section class="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Form Column -->
+        <div class="lg:col-span-8">
+          <form id="inquiry-form" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-6 shadow-sm">
+
+            <!-- Validation Error Banner -->
+            <div id="form-error-banner" class="hidden bg-light-error-container text-light-on-error-container rounded-md p-4 flex items-start gap-3" role="alert">
+              <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-md">請填寫所有必填欄位</span>
+                <span class="font-body text-body-md">標有 * 的欄位為必填項目，請檢查以下紅色提示欄。</span>
+              </div>
+            </div>
+
+            <!-- Selected Products Editable List -->
+            <div class="flex flex-col gap-3 pb-6 border-b border-light-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-md text-light-on-surface">已選產品及預計數量</h2>
+                <a href="../products/ProductCatalog.html" class="font-label text-label-lg text-light-primary hover:underline">+ 返回產品一覽挑選更多</a>
+              </div>
+              <div id="selected-items-container" class="flex flex-col gap-3">
+                <!-- Rendered by JS -->
+              </div>
+              <div id="order-total-box" class="bg-light-secondary-container/40 border border-light-outline-variant rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">最低單位為半磅（不足半磅亦作半磅計）</span>
+                  <span id="order-total-pounds" class="font-body text-body-md text-light-on-surface"></span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="font-label text-label-lg text-light-on-surface">預計總數價錢：</span>
+                  <span id="order-total-price" class="font-headline text-headline-md text-light-primary">HK$0.00</span>
+                </div>
+              </div>
+              <button type="button" onclick="addEmptyItem()" class="self-start inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded border border-light-outline text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>手動新增一項產品</span>
+              </button>
+            </div>
+
+            <!-- Organization & Contact Fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface">機構／學校名稱 <span class="text-light-primary">*</span></span>
+                <input type="text" id="org-name" required placeholder="例如：XX 幼稚園 / 家長教師會 / 社區中心" class="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span id="err-org-name" class="hidden font-body text-body-md text-light-error">請填寫機構或學校名稱</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface">聯絡人姓名 <span class="text-light-primary">*</span></span>
+                <input type="text" id="contact-name" required placeholder="例如：陳老師 / 李姑娘" class="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span id="err-contact-name" class="hidden font-body text-body-md text-light-error">請填寫聯絡人姓名</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface">聯絡電話或電郵 <span class="text-light-primary">*</span></span>
+                <input type="text" id="contact-info" required placeholder="例如：9XXX XXXX 或 order@school.edu.hk" class="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span id="err-contact-info" class="hidden font-body text-body-md text-light-error">請填寫有效的電話或電郵地址</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface">活動日期 <span class="text-light-primary">*</span></span>
+                <input type="date" id="event-date" required class="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span id="err-event-date" class="hidden font-body text-body-md text-light-error">請選擇預計活動日期</span>
+              </label>
+            </div>
+
+            <!-- Delivery & Store Pickup Preference -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-light-on-surface">取貨或送貨偏好（支援送貨及 3 間門市自取）</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-2.5 p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+                  <input type="radio" name="delivery" value="門市自取：屯門富泰商場 206 鋪" checked class="text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">自取：屯門富泰商場 206 鋪</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+                  <input type="radio" name="delivery" value="門市自取：天水圍天澤商場 G10 鋪" class="text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">自取：天水圍天澤商場 G10 鋪</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+                  <input type="radio" name="delivery" value="門市自取：天水圍天耀商場 LG09 鋪" class="text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">自取：天水圍天耀商場 LG09 鋪</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+                  <input type="radio" name="delivery" value="安排順豐送貨（買滿 $500 免費送貨，未滿 $500 順豐到付）" class="text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">安排順豐送貨（滿 $500 免運，未滿到付）</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Remarks -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">備註及其他查詢</span>
+              <textarea id="remarks" rows="4" placeholder="例如每份預算、禮袋配搭或需要合樣版單據／報價單" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </label>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="sendFormViaWhatsApp()" class="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>一鍵 WhatsApp 傳送查詢</span>
+              </button>
+              <button type="submit" class="min-h-[48px] px-8 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors">
+                送出報價查詢（原型示範）
+              </button>
+            </div>
+          </form>
+
+          <!-- Prototype Submission Result Screen -->
+          <div id="submit-result" class="hidden bg-light-surface-container-lowest border border-gold-accent rounded-lg p-6 md:p-8 flex flex-col gap-5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[32px] text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-1">
+                <span class="self-start px-2.5 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">原型示範結果畫面</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface">已模擬送出團體訂購報價查詢</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  請注意：此網站目前為設計原型示範，尚未接駁實際電郵或後台收件功能；如需即時聯絡商戶，可直接按下方按鈕一鍵 WhatsApp 傳送。
+                </p>
+              </div>
+            </div>
+
+            <div id="result-summary" class="bg-light-surface-container-low rounded-md p-5 flex flex-col gap-2.5 font-body text-body-md text-light-on-surface">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="sendFormViaWhatsApp()" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>一鍵 WhatsApp 傳送此清單</span>
+              </button>
+              <button type="button" onclick="resetFormView()" class="min-h-[44px] px-6 py-2.5 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">返回修改查詢資料</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Column (WhatsApp, Phone & 3 Stores) -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4 shadow-sm">
+            <h2 class="font-headline text-title-lg text-light-on-surface">20 年實體老店・直接聯絡</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">支援送貨及 3 間門市自取，並可提供合樣版正式報價單及收據方便機構 Claim 錢。</p>
+
+            <div class="flex flex-col gap-3 pt-1">
+              <a href="https://wa.me/85265361497" target="_blank" rel="noopener noreferrer" class="p-4 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container flex items-center justify-between gap-3 transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">chat</span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg">WhatsApp 即時查詢</span>
+                    <span class="font-body text-body-md">6536 1497</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="tel:+85265361497" class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3 hover:border-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">call</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-lg text-light-on-surface">致電查詢</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">6536 1497</span>
+                </div>
+              </a>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3">
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">storefront</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-light-on-surface">門市自取地點（3 間分店）</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">屯門富泰商場 206 鋪</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">天水圍天澤商場 G10 鋪</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">天水圍天耀商場 LG09 鋪</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3">
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">account_balance</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-light-on-surface">過數轉帳資料</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">轉數快：107780058</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">中銀戶口：01279400045421</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Nice Water Snack Company Limited</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3">
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">local_shipping</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-light-on-surface">順豐送貨收費</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant">買滿 HK$500 順豐免費送貨；未滿 HK$500 運費順豐到付。</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <a href="https://www.facebook.com/yummykinghk" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm">
+                  FB：yummykinghk
+                </a>
+                <a href="https://www.instagram.com/yummykinghongkong" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm">
+                  IG：yummykinghongkong
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-12">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4" alt="御品味零食店" class="h-10 w-auto object-contain bg-light-surface-container-lowest px-2 py-0.5 rounded" data-stitch-original-src="ac750a5322b09e74===../../uploads/yummykinglogo-71ddef.jpg">
+            <span class="font-headline text-title-lg text-light-inverse-on-surface">御品味零食店</span>
+          </div>
+          <p class="font-body text-body-md text-light-inverse-on-surface">開業逾 20 年香港實體老店，專為幼稚園、學校、家長教師會、社區中心及非牟利機構提供中式零食及賀年食品團體訂購，可出合樣版單據方便機構報銷。</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-inverse-on-surface">網站導覽</h3>
+          <a href="../home-c/HomeOptionC.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">首頁</a>
+          <a href="../products/ProductCatalog.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">產品一覽</a>
+          <a href="GroupOrderInquiry.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">團體訂購及查詢</a>
+          <a href="../home-c/HomeOptionC.html#faq" class="font-body text-body-md text-light-inverse-on-surface hover:underline">常見問題</a>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-inverse-on-surface">門市自取及聯絡</h3>
+          <p class="font-body text-body-md text-light-inverse-on-surface">電話／WhatsApp：6536 1497</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">屯門富泰商場 206 鋪</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">天水圍天澤商場 G10 鋪</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">天水圍天耀商場 LG09 鋪</p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://www.facebook.com/yummykinghk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm">FB：yummykinghk</a>
+            <a href="https://www.instagram.com/yummykinghongkong" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm">IG：yummykinghongkong</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const PRICING_MAP = {
+      'yau-gok-single': { name: '獨立包裝角仔（花生芝麻）', pricePerLb: 46, piecesPerLb: 33 },
+      'siu-hau-jou-single': { name: '獨立包裝笑口棗', pricePerLb: 46, piecesPerLb: 42 },
+      'gold-coin-medium': { name: '中金幣（賀年金幣朱古力）', pricePerLb: 68, piecesPerLb: 108 },
+      'gold-coin-large': { name: '大金幣（賀年金幣朱古力）', pricePerLb: 68, piecesPerLb: 60 },
+      'gold-ingot': { name: '金元寶（賀年朱古力）', pricePerLb: 68, piecesPerLb: 67 },
+      'golden-eagle-bag': { name: '金鷹朱古力（袋裝金幣）', pricePerBag: 12 }
+    };
+
+    function calcOrderFromPieces(pieces, piecesPerLb, pricePerLb) {
+      const n = Number(pieces);
+      if (!Number.isFinite(n) || n <= 0 || !piecesPerLb || !pricePerLb) return null;
+      const lbs = Math.max(0.5, Math.ceil((n / piecesPerLb) * 2) / 2);
+      const subtotal = lbs * pricePerLb;
+      return { pieces: Math.round(n), lbs, subtotal };
+    }
+
+    function formatPounds(lbs) {
+      if (lbs === 0.5) return '半磅';
+      if (lbs % 1 === 0) return `${lbs} 磅`;
+      return `${Math.floor(lbs)} 磅半`;
+    }
+
+    function resolvePricing(item) {
+      if (item.id && PRICING_MAP[item.id]) return PRICING_MAP[item.id];
+      if (item.piecesPerLb && item.pricePerLb) return { piecesPerLb: item.piecesPerLb, pricePerLb: item.pricePerLb };
+      if (item.pricePerBag) return { pricePerBag: item.pricePerBag };
+      const name = item.name || '';
+      if (name.includes('角仔')) return PRICING_MAP['yau-gok-single'];
+      if (name.includes('笑口棗')) return PRICING_MAP['siu-hau-jou-single'];
+      if (name.includes('中金幣')) return PRICING_MAP['gold-coin-medium'];
+      if (name.includes('大金幣')) return PRICING_MAP['gold-coin-large'];
+      if (name.includes('元寶')) return PRICING_MAP['gold-ingot'];
+      if (name.includes('金鷹')) return PRICING_MAP['golden-eagle-bag'];
+      return null;
+    }
+
+    let items = [
+      { id: 'yau-gok-single', name: '獨立包裝角仔（花生芝麻）', pricePerLb: 46, piecesPerLb: 33, pieces: 49, undetermined: false },
+      { id: 'gold-coin-medium', name: '中金幣（賀年金幣朱古力）', pricePerLb: 68, piecesPerLb: 108, pieces: 108, undetermined: false }
+    ];
+
+    try {
+      const saved = localStorage.getItem('hk_snack_quote_list');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) items = parsed;
+      }
+    } catch (e) {}
+
+    function getItemCalc(item) {
+      if (item.undetermined) return null;
+      const pricing = resolvePricing(item);
+      if (!pricing) return null;
+      if (pricing.pricePerBag) {
+        const bags = item.bags != null ? Number(item.bags) : parseInt(String(item.qty || ''), 10);
+        if (!Number.isFinite(bags) || bags <= 0) return null;
+        return { bags: Math.round(bags), lbs: 0, subtotal: Math.round(bags) * pricing.pricePerBag };
+      }
+      const rawPieces = item.pieces != null ? item.pieces : parseInt(String(item.qty || ''), 10);
+      return calcOrderFromPieces(rawPieces, pricing.piecesPerLb, pricing.pricePerLb);
+    }
+
+    function getItemDisplayQty(item) {
+      if (item.undetermined) return '未確定';
+      const calc = getItemCalc(item);
+      if (calc && calc.bags) return `${calc.bags} 袋（HK$${calc.subtotal.toFixed(2)}）`;
+      if (calc) return `${calc.pieces} 粒（需 ${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}）`;
+      return item.qty || '未確定';
+    }
+
+    function updateOrderTotals() {
+      let totalPrice = 0;
+      let totalLbs = 0;
+      let hasUnpriced = false;
+
+      items.forEach(item => {
+        const calc = getItemCalc(item);
+        if (calc) {
+          totalPrice += calc.subtotal;
+          totalLbs += calc.lbs;
+        } else {
+          hasUnpriced = true;
+        }
+      });
+
+      const poundsEl = document.getElementById('order-total-pounds');
+      const priceEl = document.getElementById('order-total-price');
+      if (poundsEl) {
+        if (totalLbs > 0) {
+          const shippingNote = totalPrice >= 500
+            ? '｜已滿 HK$500：可享順豐免費送貨'
+            : `｜未滿 HK$500：順豐運費到付（差 HK$${(500 - totalPrice).toFixed(2)} 免運）`;
+          poundsEl.textContent = `預計合共重量：${formatPounds(totalLbs)}${hasUnpriced ? '（另含待報價／未確定項目）' : ''}${shippingNote}`;
+        } else {
+          poundsEl.textContent = '輸入預計粒數後，系統會自動換算磅數及總數價錢（買滿 HK$500 順豐免運）';
+        }
+      }
+      if (priceEl) {
+        priceEl.textContent = `HK$${totalPrice.toFixed(2)}`;
+      }
+    }
+
+    function renderSelectedItems() {
+      const container = document.getElementById('selected-items-container');
+      if (items.length === 0) {
+        container.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">尚未選擇任何產品，請點擊下方按鈕新增或返回產品一覽挑選。</p>';
+        updateOrderTotals();
+        return;
+      }
+      container.innerHTML = items.map((item, idx) => {
+        const pricing = resolvePricing(item);
+        const calc = getItemCalc(item);
+        const piecesVal = item.pieces != null ? item.pieces : (pricing && !item.undetermined ? (parseInt(String(item.qty || ''), 10) || '') : '');
+        const badgeText = item.undetermined
+          ? '未確定數量'
+          : (calc ? `需 ${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}` : (pricing ? '請輸入粒數（最低半磅）' : '按預算另行報價'));
+
+        return `
+        <div class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div class="sm:col-span-4">
+            <input type="text" value="${item.name}" onchange="updateItemName(${idx}, this.value)" aria-label="產品名稱" class="w-full min-h-[40px] px-3 py-1.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+            ${pricing ? `<span class="block mt-1 font-label text-label-sm text-light-on-surface-variant">$${pricing.pricePerLb}/磅（1磅約${pricing.piecesPerLb}粒）</span>` : ''}
+          </div>
+          <div class="sm:col-span-3">
+            ${pricing ? `
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="1" step="1" value="${item.undetermined ? '' : piecesVal}" ${item.undetermined ? 'disabled' : ''} placeholder="${item.undetermined ? '未確定' : '輸入粒數'}" oninput="updateItemPieces(${idx}, this.value)" aria-label="預計粒數" class="w-full min-h-[40px] px-3 py-1.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md disabled:bg-light-surface-container-high">
+                <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">粒</span>
+              </div>
+            ` : `
+              <input type="text" value="${item.undetermined ? '' : (item.qty || '')}" ${item.undetermined ? 'disabled' : ''} placeholder="${item.undetermined ? '未確定數量' : '預計數量'}" onchange="updateItemQty(${idx}, this.value)" aria-label="預計數量" class="w-full min-h-[40px] px-3 py-1.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md disabled:bg-light-surface-container-high">
+            `}
+          </div>
+          <div class="sm:col-span-3">
+            <span id="item-badge-${idx}" class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm ${calc ? 'text-light-primary' : 'text-light-on-surface-variant'}">${badgeText}</span>
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2">
+            <div class="flex items-center gap-1.5">
+              <input type="checkbox" id="und-${idx}" ${item.undetermined ? 'checked' : ''} onchange="toggleUndetermined(${idx}, this.checked)" class="rounded border-light-outline text-light-primary">
+              <label for="und-${idx}" class="font-label text-label-sm text-light-on-surface">未確定</label>
+            </div>
+            <button type="button" onclick="removeItem(${idx})" aria-label="移除項目" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+      updateOrderTotals();
+    }
+
+    function updateItemName(idx, val) {
+      items[idx].name = val;
+      saveItems();
+      renderSelectedItems();
+    }
+
+    function updateItemPieces(idx, val) {
+      const n = parseInt(val, 10);
+      items[idx].pieces = Number.isFinite(n) && n > 0 ? n : null;
+      items[idx].undetermined = false;
+      const calc = getItemCalc(items[idx]);
+      if (calc) {
+        items[idx].lbs = calc.lbs;
+        items[idx].subtotal = calc.subtotal;
+        items[idx].qty = `${calc.pieces} 粒（需 ${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}）`;
+      } else {
+        items[idx].lbs = 0;
+        items[idx].subtotal = 0;
+        items[idx].qty = '';
+      }
+      const badge = document.getElementById('item-badge-' + idx);
+      if (badge) {
+        badge.className = `inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm ${calc ? 'text-light-primary' : 'text-light-on-surface-variant'}`;
+        badge.textContent = calc ? `需 ${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}` : '請輸入粒數（最低半磅）';
+      }
+      saveItems();
+      updateOrderTotals();
+    }
+
+    function updateItemQty(idx, val) { items[idx].qty = val; saveItems(); updateOrderTotals(); }
+    function toggleUndetermined(idx, checked) { items[idx].undetermined = checked; if (checked) { items[idx].qty = '未確定'; items[idx].pieces = null; items[idx].lbs = 0; items[idx].subtotal = 0; } saveItems(); renderSelectedItems(); }
+    function removeItem(idx) { items.splice(idx, 1); saveItems(); renderSelectedItems(); }
+    function addEmptyItem() { items.push({ id: 'custom-' + Date.now(), name: '其他產品（請填寫）', qty: '未確定', undetermined: true }); saveItems(); renderSelectedItems(); }
+    function saveItems() { try { localStorage.setItem('hk_snack_quote_list', JSON.stringify(items)); } catch (e) {} }
+
+    const form = document.getElementById('inquiry-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const org = document.getElementById('org-name');
+      const contact = document.getElementById('contact-name');
+      const info = document.getElementById('contact-info');
+      const date = document.getElementById('event-date');
+
+      const checks = [
+        { el: org, err: document.getElementById('err-org-name') },
+        { el: contact, err: document.getElementById('err-contact-name') },
+        { el: info, err: document.getElementById('err-contact-info') },
+        { el: date, err: document.getElementById('err-event-date') }
+      ];
+
+      let hasError = false;
+      checks.forEach(({ el, err }) => {
+        if (!el.value.trim()) {
+          hasError = true;
+          err.classList.remove('hidden');
+          el.classList.add('border-light-error');
+        } else {
+          err.classList.add('hidden');
+          el.classList.remove('border-light-error');
+        }
+      });
+
+      const banner = document.getElementById('form-error-banner');
+      if (hasError) {
+        banner.classList.remove('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      banner.classList.add('hidden');
+      const delivery = document.querySelector('input[name="delivery"]:checked')?.value || '未確定';
+      const remarks = document.getElementById('remarks').value.trim() || '無';
+      let totalPrice = 0;
+      const itemSummary = items.map(i => {
+        const calc = getItemCalc(i);
+        if (calc) totalPrice += calc.subtotal;
+        return `${i.name}（${getItemDisplayQty(i)}）`;
+      }).join('；') || '未指定';
+
+      document.getElementById('result-summary').innerHTML = `
+        <div><strong>機構／學校名稱：</strong>${org.value.trim()}</div>
+        <div><strong>聯絡人：</strong>${contact.value.trim()}</div>
+        <div><strong>聯絡方式：</strong>${info.value.trim()}</div>
+        <div><strong>活動日期：</strong>${date.value}</div>
+        <div><strong>取貨／送貨偏好：</strong>${delivery}</div>
+        <div><strong>查詢產品及數量：</strong>${itemSummary}</div>
+        <div><strong>預計總數價錢：</strong>${totalPrice > 0 ? 'HK$' + totalPrice.toFixed(2) : '待商戶報價'}</div>
+        <div><strong>備註：</strong>${remarks}</div>
+      `;
+      form.classList.add('hidden');
+      document.getElementById('submit-result').classList.remove('hidden');
+    });
+
+    function resetFormView() {
+      document.getElementById('submit-result').classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+
+    function sendFormViaWhatsApp() {
+      const org = document.getElementById('org-name').value.trim() || '未填寫';
+      const contact = document.getElementById('contact-name').value.trim() || '未填寫';
+      const info = document.getElementById('contact-info').value.trim() || '未填寫';
+      const date = document.getElementById('event-date').value || '未填寫';
+      const delivery = document.querySelector('input[name="delivery"]:checked')?.value || '未確定';
+      const remarks = document.getElementById('remarks').value.trim() || '無';
+      let totalPrice = 0;
+      const itemSummary = items.map((i, idx) => {
+        const calc = getItemCalc(i);
+        if (calc) totalPrice += calc.subtotal;
+        return `${idx + 1}. ${i.name}（${getItemDisplayQty(i)}）`;
+      }).join('\n') || '未指定';
+      const totalLine = totalPrice > 0 ? `\n預計總數價錢：HK$${totalPrice.toFixed(2)}` : '';
+
+      const msg = `你好！我想查詢團體訂購報價：\n\n` +
+        `【機構資料】\n` +
+        `機構／學校：${org}\n` +
+        `聯絡人：${contact}\n` +
+        `聯絡方式：${info}\n` +
+        `活動日期：${date}\n` +
+        `取貨／送貨：${delivery}\n\n` +
+        `【查詢產品清單】\n${itemSummary}${totalLine}\n\n` +
+        `【備註】${remarks}`;
+
+      window.open('https://wa.me/85265361497?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    renderSelectedItems();
+  </script>
+
+
+</body></html>

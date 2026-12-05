@@ -1,0 +1,261 @@
+import { ReactNode, useState } from 'react';
+import { BRAND_LOGO_URL, UseCase } from '../data/products';
+import { ResilientImage } from './ResilientImage';
+
+export type PageRoute = 'home' | 'catalog' | 'group-order';
+
+interface LayoutProps {
+  currentRoute: PageRoute;
+  onNavigate: (route: PageRoute, options?: { useCase?: UseCase | null; hash?: string }) => void;
+  children: ReactNode;
+}
+
+export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (
+    e: React.MouseEvent,
+    route: PageRoute,
+    options?: { useCase?: UseCase | null; hash?: string }
+  ) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate(route, options);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+      {/* Top Announcement Bar */}
+      <div className="bg-light-primary text-light-on-primary px-4 py-2 text-center">
+        <p className="font-label text-label-sm">
+          賀年團體訂購查詢｜御品味零食店 20 年香港實體老店・支援學校及社區機構報價
+        </p>
+      </div>
+
+      {/* Shared Header */}
+      <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 min-h-[72px] py-2.5 flex items-center justify-between gap-4">
+          <a
+            href="/"
+            onClick={(e) => handleNavClick(e, 'home')}
+            className="flex items-center gap-3 shrink-0"
+          >
+            <ResilientImage
+              src={BRAND_LOGO_URL}
+              alt="御品味零食店"
+              className="h-11 w-auto object-contain"
+            />
+            <span className="font-headline text-title-lg text-light-on-surface hidden sm:inline whitespace-nowrap">
+              御品味零食店
+            </span>
+          </a>
+
+          <nav aria-label="主導覽列" className="hidden md:flex items-center gap-7">
+            <a
+              href="/"
+              onClick={(e) => handleNavClick(e, 'home')}
+              className={`font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                currentRoute === 'home'
+                  ? 'text-light-primary border-b-2 border-light-primary pb-0.5'
+                  : 'text-light-on-surface hover:text-light-primary'
+              }`}
+            >
+              首頁
+            </a>
+            <a
+              href="/products"
+              onClick={(e) => handleNavClick(e, 'catalog', { useCase: null })}
+              className={`font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                currentRoute === 'catalog'
+                  ? 'text-light-primary border-b-2 border-light-primary pb-0.5'
+                  : 'text-light-on-surface hover:text-light-primary'
+              }`}
+            >
+              產品一覽
+            </a>
+            <a
+              href="/group-order"
+              onClick={(e) => handleNavClick(e, 'group-order')}
+              className={`font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                currentRoute === 'group-order'
+                  ? 'text-light-primary border-b-2 border-light-primary pb-0.5'
+                  : 'text-light-on-surface hover:text-light-primary'
+              }`}
+            >
+              團體訂購
+            </a>
+            <a
+              href="/#faq"
+              onClick={(e) => handleNavClick(e, 'home', { hash: 'faq' })}
+              className="font-label text-label-lg text-light-on-surface hover:text-light-primary whitespace-nowrap shrink-0 transition-colors duration-state-change"
+            >
+              常見問題
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="/group-order"
+              onClick={(e) => handleNavClick(e, 'group-order')}
+              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0"
+            >
+              <span className="font-label text-label-lg">索取報價</span>
+            </a>
+            <button
+              type="button"
+              aria-label="開啟選單"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface hover:bg-light-surface-container"
+            >
+              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+                {mobileMenuOpen ? 'close' : 'menu'}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-4">
+            <nav className="flex flex-col gap-2">
+              <a
+                href="/"
+                onClick={(e) => handleNavClick(e, 'home')}
+                className={`px-3 py-2.5 rounded font-label text-label-lg ${
+                  currentRoute === 'home'
+                    ? 'bg-light-surface-container-low text-light-primary'
+                    : 'hover:bg-light-surface-container-low text-light-on-surface'
+                }`}
+              >
+                首頁
+              </a>
+              <a
+                href="/products"
+                onClick={(e) => handleNavClick(e, 'catalog', { useCase: null })}
+                className={`px-3 py-2.5 rounded font-label text-label-lg ${
+                  currentRoute === 'catalog'
+                    ? 'bg-light-surface-container-low text-light-primary'
+                    : 'hover:bg-light-surface-container-low text-light-on-surface'
+                }`}
+              >
+                產品一覽
+              </a>
+              <a
+                href="/group-order"
+                onClick={(e) => handleNavClick(e, 'group-order')}
+                className={`px-3 py-2.5 rounded font-label text-label-lg ${
+                  currentRoute === 'group-order'
+                    ? 'bg-light-surface-container-low text-light-primary'
+                    : 'hover:bg-light-surface-container-low text-light-on-surface'
+                }`}
+              >
+                團體訂購
+              </a>
+              <a
+                href="/#faq"
+                onClick={(e) => handleNavClick(e, 'home', { hash: 'faq' })}
+                className="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface"
+              >
+                常見問題
+              </a>
+              <a
+                href="/group-order"
+                onClick={(e) => handleNavClick(e, 'group-order')}
+                className="mt-2 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg"
+              >
+                索取報價
+              </a>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1">{children}</main>
+
+      {/* Shared Footer */}
+      <footer className="bg-light-inverse-surface text-light-inverse-on-surface py-12">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="md:col-span-5 flex flex-col gap-3">
+            <div className="flex items-center gap-3">
+              <ResilientImage
+                src={BRAND_LOGO_URL}
+                alt="御品味零食店"
+                className="h-10 w-auto object-contain bg-light-surface-container-lowest px-2 py-0.5 rounded"
+              />
+              <span className="font-headline text-title-lg text-light-inverse-on-surface">
+                御品味零食店
+              </span>
+            </div>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              開業逾 20 年香港實體老店，專為幼稚園、學校、家長教師會、社區中心及非牟利機構提供中式零食及賀年食品團體訂購，可出合樣版單據方便機構報銷。
+            </p>
+          </div>
+          <div className="md:col-span-3 flex flex-col gap-2.5">
+            <h3 className="font-label text-label-lg text-light-inverse-on-surface">網站導覽</h3>
+            <a
+              href="/"
+              onClick={(e) => handleNavClick(e, 'home')}
+              className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+            >
+              首頁
+            </a>
+            <a
+              href="/products"
+              onClick={(e) => handleNavClick(e, 'catalog', { useCase: null })}
+              className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+            >
+              產品一覽
+            </a>
+            <a
+              href="/group-order"
+              onClick={(e) => handleNavClick(e, 'group-order')}
+              className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+            >
+              團體訂購及查詢
+            </a>
+            <a
+              href="/#faq"
+              onClick={(e) => handleNavClick(e, 'home', { hash: 'faq' })}
+              className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+            >
+              常見問題
+            </a>
+          </div>
+          <div className="md:col-span-4 flex flex-col gap-2.5">
+            <h3 className="font-label text-label-lg text-light-inverse-on-surface">門市自取及聯絡</h3>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              電話／WhatsApp：6536 1497
+            </p>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              屯門富泰商場 206 鋪
+            </p>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              天水圍天澤商場 G10 鋪
+            </p>
+            <p className="font-body text-body-md text-light-inverse-on-surface">
+              天水圍天耀商場 LG09 鋪
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href="https://www.facebook.com/yummykinghk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm"
+              >
+                FB：yummykinghk
+              </a>
+              <a
+                href="https://www.instagram.com/yummykinghongkong"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm"
+              >
+                IG：yummykinghongkong
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

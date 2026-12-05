@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁｜御品味零食店 — 學校及社區機構團體訂購</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="68bd230d48d55932===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#C9973B',
+        'gold-tint': '#FFEED9',
+        'crimson-brand': '#9E1B24',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7E5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED9',
+        'light-on-secondary-container': '#5F4100',
+        'light-tertiary': '#003F52',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F4FF',
+        'light-on-tertiary-container': '#003545',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FEDAD8',
+        'light-on-surface-variant': '#59413F',
+        'light-outline': '#8D706E',
+        'light-outline-variant': '#E1BFBC',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB3AF',
+        'dark-primary': '#FFB3AF',
+        'dark-on-primary': '#68000E',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFAFAB',
+        'dark-secondary': '#F4BE5E',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#8A6000',
+        'dark-on-secondary-container': '#FFE4BE',
+        'dark-tertiary': '#8FCFEC',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#005871',
+        'dark-on-tertiary-container': '#8CCDE9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#59413F',
+        'dark-on-surface-variant': '#E1BFBC',
+        'dark-outline': '#A88987',
+        'dark-outline-variant': '#59413F',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#B12A30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif TC"', 'sans-serif'],
+        'headline': ['"Noto Serif TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '46px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-light-primary text-light-on-primary px-4 py-2 text-center">
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        賀年團體訂購查詢｜御品味零食店 20 年香港實體老店・支援學校及社區機構報價
+      </p>
+    </div>
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-6 h-18 py-2.5 flex items-center justify-between gap-4">
+        <a href="HomeOptionC.html" class="flex items-center gap-3 shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4" alt="御品味零食店" class="h-11 w-auto object-contain" data-stitch-original-src="ac750a5322b09e74===../../uploads/yummykinglogo-71ddef.jpg">
+          <span class="font-headline text-title-lg text-light-on-surface hidden sm:inline" data-design-text-token="title-lg">御品味零食店</span>
+        </a>
+
+        <nav aria-label="主導覽列" class="hidden md:flex items-center gap-7">
+          <a href="HomeOptionC.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">首頁</a>
+          <a href="../products/ProductCatalog.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">產品一覽</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">團體訂購</a>
+          <a href="#faq" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">常見問題</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../group-order/GroupOrderInquiry.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">索取報價</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-4">
+        <nav class="flex flex-col gap-2">
+          <a href="HomeOptionC.html" class="px-3 py-2.5 rounded bg-light-surface-container-low font-label text-label-lg text-light-primary">首頁</a>
+          <a href="../products/ProductCatalog.html" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">產品一覽</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">團體訂購</a>
+          <a href="#faq" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">常見問題</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="mt-2 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">索取報價</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="py-10 md:py-14 bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <span class="self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">TAILORED BY ACTIVITY</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              學校及社區機構團體訂購｜賀年食品及中式零食
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              獨立包裝角仔、笑口棗及中式糖果，適合新春活動、節日派發及禮物包。
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="../group-order/GroupOrderInquiry.html" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg" data-design-text-token="label-lg">
+                索取團體報價
+              </a>
+              <a href="../products/ProductCatalog.html" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container font-label text-label-lg" data-design-text-token="label-lg">
+                查看食品及包裝
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjWJv-PhcbvtYJZhoBx-aLSRdLofqLNOgUywyPk8hBFtAVlFrVRS3ZqFUaIjIhU3VZodbESoCFDjz-S4suLtPgAMrKSU_Jaus-R4uZ74HOOw5A-aHn2NHblp1vOtr_US7vrK81R0nndz8igcYuH73O8LpSdRUnWmEmd6_Nw1O_JBaHQ5dvOvWJb7ASmzRylUQqBGmDB-5v0HI5mnEqMdbyEzMFOG7yK-3YG9Wxh_ScNZQVTTT4qARCtz4X1JyLjw" alt="角仔、笑口棗及中式糖果實物與獨立包裝展示" class="w-full aspect-[16/10] object-cover rounded-lg border border-light-outline-variant shadow-sm" data-stitch-original-src="3d05ff0ae9f91fd7===../../images/hero_snacks_packaging.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Option C Highlight: Activity Purpose Cards FIRST below the Hero -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-12 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">CHOOSE YOUR SCENARIO</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">按活動用途選購｜先選您的活動情境</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <a href="../products/ProductCatalog.html?use=school" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change shadow-sm h-full">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-lg">學校新春活動</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">課堂新春體驗、全校早會及聯歡會派發。推薦獨立包裝角仔、笑口棗及中式糖果，方便老師分派。</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">
+                <span>進入學校活動食品分類</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="../products/ProductCatalog.html?use=community" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change shadow-sm h-full">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">diversity_3</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-lg">社區中心節日派發</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">中心長者活動、節慶探訪及社區聚會茶點。可按中心人數選擇獨立包裝或整批預訂。</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">
+                <span>進入社區派發食品分類</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="../products/ProductCatalog.html?use=giftbag" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change shadow-sm h-full">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">redeem</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-lg">機構禮物包</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">親子同樂日、機構會員及職員賀年心意包。可按每份預算彈性配搭賀年零食禮袋。</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">
+                <span>進入禮袋組合分類</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust & Physical Stores (20+ Years, 3 Stores, Claimable Receipts) -->
+      <section class="py-10 md:py-12 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start gap-3.5 shadow-sm">
+              <span class="material-symbols-outlined text-[26px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">storefront</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">扎根香港 20 年實體老店</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">開業逾 20 年，於屯門及天水圍設有 3 間實體門市，支援送貨及門市自取。</p>
+              </div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start gap-3.5 shadow-sm">
+              <span class="material-symbols-outlined text-[26px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">handshake</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">多個學校及社區團體合作經驗</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">熟悉幼稚園、中小學、家教會及社區中心活動採購與派發流程。</p>
+              </div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start gap-3.5 shadow-sm">
+              <span class="material-symbols-outlined text-[26px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">receipt_long</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">提供合樣版單據方便 Claim 錢</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">可因應機構財務及資助核數要求，開立合樣版正式報價單及收據。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-light-on-surface">門市自取地點（3 間分店）｜聯絡電話／WhatsApp：6536 1497</span>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                屯門富泰商場 206 鋪 ・ 天水圍天澤商場 G10 鋪 ・ 天水圍天耀商場 LG09 鋪
+              </p>
+              <p class="font-label text-label-sm text-light-primary">
+                送貨安排：買滿 HK$500 順豐免費送貨，未滿 HK$500 運費順豐到付
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="https://www.facebook.com/yummykinghk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm">
+                FB：yummykinghk
+              </a>
+              <a href="https://www.instagram.com/yummykinghongkong" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm">
+                IG：yummykinghongkong
+              </a>
+              <a href="https://wa.me/85265361497" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>WhatsApp 6536 1497</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Past Deliveries & Institutional Event Records -->
+      <section class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-primary">DELIVERY &amp; EVENT RECORDS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">歷來團體送貨及活動實況</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">實際原箱獨立裝備貨、合樣版單據、專車送貨及學校與社區機構派發紀錄。</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="relative w-full aspect-[4/3] overflow-hidden shrink-0 bg-light-surface-container" style="aspect-ratio: 4 / 3;">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDarv9nMiZedeD99ZCReOjXpf-oFV6_8RURCfQIW2mKM1Llb4Ejb6BgqSpC8cXY3LepALIaYIjrf8rlFEG-sKSyv9zSMyvYAUvSBvqCcBQY1wowT7JMx5CoA5Kll4UatjY2aDtiwZqVN6UKpl0pgQixxGk2GeUXPA3UY1FGo_Qk7CxKna2sW65ioLRHiNDfq-u7u125ghU8MfsLKp0AjmtN9NN4jtzBbg7ueJx1tyCSq-Yhn2ezGxsAwjto" alt="原箱衛生獨立裝及御品味零食店正式收據" class="w-full h-full object-cover object-center" data-stitch-original-src="12d4228a554d111f===../../uploads/screenshot_20261204_172302_whatsappbusin-fe494c.jpg">
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface">原箱獨立衛生裝備貨</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">按團體訂購箱數包裝，隨貨附上御品味零食店正式單據。</p>
+              </div>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="relative w-full aspect-[4/3] overflow-hidden shrink-0 bg-light-surface-container" style="aspect-ratio: 4 / 3;">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzmVUg0urwFNYVHGAMseu59fu4KM4IN-Z9dKOrujcg9hsRXs_HogbZPQSezfXwhL-_BnFbaQ42LIKisccv0XIxNbS6L5_uqyDTIgAJYzCINlo7-nDaHVn2f8qOjdY5WUINI4lLjioRvm9PXSwL0_gW9qwayVHcfoCWnp5ZxUTIFFZIgIDuAX4vkGEms3rryJzUCDxklGCqrf9J1xpSHwKQMqLEQzEJmcqHTrCr3ozhO7KPCyepNdzHZtdm" alt="笑口棗及中金幣分裝連同 Nice Water Snack Company Limited 單據" class="w-full h-full object-cover object-center" data-stitch-original-src="e9811b322ed9b298===../../uploads/screenshot_20261204_172340_whatsappbusin-bd7c4d.jpg">
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface">按機構訂單分裝及收據</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">提供合樣版正式收據及轉帳資料，方便學校與中心報銷。</p>
+              </div>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="relative w-full aspect-[4/3] overflow-hidden shrink-0 bg-light-surface-container" style="aspect-ratio: 4 / 3;">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiL0u3SPYLdTzSvtemFNjT19qW3XFQXkjASrCo8Lg9zQJYjFfjLrOsyq0sbcMDPhn4z9UxYK382uHMxYg8-qXlPFZzdvfj0Pz1-j2_4a70wHHYMYkTZl7NSRJa88sPj869IFaV_dLpOAKlu5mPw_7t4srwRx7u3i1WTuWN21ztkFJlTznmpndfXJzNYcfN1ux68AmNIkPLKZP8dJk1M_UAcv4k6Lay6urexdt04Wkh-xqcvz7-rJ-6sKM" alt="專車送貨直達香港社區及機構門口" class="w-full h-full object-cover object-center" data-stitch-original-src="6d04cb1daf650b06===../../uploads/screenshot_20261204_172355_whatsappbusin-110d82.jpg">
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface">專車送貨及順豐寄送</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">按活動日期準時配送至學校、社福機構或社區中心。</p>
+              </div>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="relative w-full aspect-[4/3] overflow-hidden shrink-0 bg-light-surface-container" style="aspect-ratio: 4 / 3;">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2eiHe1TcgwZ1BbDU1pZDzrQRJJZOvkA_J_ibluGZQDARgTTDBPLl01H4Wbzy6m2KYsEV4lXOPHS2TXTUkOfDMq5mlRRbdgrxMYEXmr7I5RpiJNnm_cFEaG-S4Ef0iqRHPQNObOLUfSZBqFyXO33T-cbT5lUub4nM6FNClww0CGsvRmreNUghPw09iD41la0TWs3ZoDRnkVJ6ONU818KFWON88K5t_cLpZTtoOomACuiwGHroj4ZTiTAo" alt="學校及社區中心新春活動派發實況" class="w-full h-full object-cover object-center" data-stitch-original-src="0155e5664e8fb0eb===../../uploads/screenshot_20261204_172210_whatsappbusin-70b0a0.jpg">
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface">學校及中心派發實況</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">獨立包裝衛生易分派，適合長者聚會、親子日及新春活動。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Products -->
+      <section class="py-12 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-primary">POPULAR PRODUCTS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">熱門產品一覽</h2>
+            </div>
+            <a href="../products/ProductCatalog.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+              <span>查看全部產品</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoTN7CVyfRXE3U_pEA3l0EM4W9iJQVXydgKd_Kwc4U1AgeKcUYVAa7MjtUZVj6RWdFLHxjwz9NaJCjVlNQ58lLK0d8ESZyNEDDI4wWrg_Qa4mv-AzzfgrHICG_cnWBBCaftsFdghrpZAn1qViQPPo70Uv35WxY19i1KAPqb0-KWKXn7zRvHjRPYrv8iumvEQPdPMb2a8ocmoxO2jyUj6nihpWGZGkuyVpuow3PleNir22n2DDRVoJ5V_Gt" alt="獨立包裝角仔（花生芝麻）" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="9f5c39ff41912646===../../uploads/whatsapp-image-2026-11-24-at-8-44-59-pm-4e4597.jpg">
+              <div class="p-5 flex flex-col flex-1 gap-2.5">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">HK$46.00／磅｜單件獨立包裝</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">獨立包裝角仔（花生芝麻）</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant flex-1">1 磅約 33 粒（±2 粒），獨立密封包裝。角仔含有花生，敏感者留意。</p>
+                <button type="button" onclick="openProductModal(&#39;yau-gok&#39;)" class="w-full min-h-[44px] px-4 py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">查看詳情</button>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoOLq29ujQ40ZHiKLrpLc0oYXe9YLvLm04FqqGa7pYTjqWu4KIKv0GD5qbSc42QTeTKN6vIKDACjtWXVsNcwTM2ma5JJ0rmCF3i_EAuOiB0TSRUAgRYEu7vR8SZ3q_1msh4c2Yr4kBU84QR2SyUIfiQhW0vFsBidhAeA34DjqlAFJKUKIoIObWU4V3Z9jSXMzPnJJMUKZkFH8SRcCr5Z07Pf4mnPBfsVir3f5FjPY6kUZGaKkVmx_7TCSZ" alt="獨立包裝笑口棗" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="bac29d787622c45d===../../uploads/whatsapp-image-2026-11-24-at-8-45-00-pm-46597f.jpg">
+              <div class="p-5 flex flex-col flex-1 gap-2.5">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">HK$46.00／磅｜單件獨立包裝</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">獨立包裝笑口棗</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant flex-1">1 磅約 42 粒（±2 粒），白芝麻香脆。笑口棗有白芝麻，敏感者留意。</p>
+                <button type="button" onclick="openProductModal(&#39;siu-hau-jou&#39;)" class="w-full min-h-[44px] px-4 py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">查看詳情</button>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfYfPDCjXdoEMYO-hhrUFl-TEiGKEOU-B0JdZLS2soBJ8Aev_d_TM_J-XKjT7EAbT8dPDkIXQ8hfN6D0FQ_jgeLfupH6seUc1PJl0omVTr-qeLY32BbOQFqmFUt-Jp9K9_c9tzgAkSmOqOQtAu4Tjl2TxGqNQYffFlTE7Hg-oeSEERZwMjYr9muvdNQQZTMlENcZO8y1OvQ9cMRTt3GvqxK38xk4NXYJ2IEnKXB8ZrseYEBYPWEd04Z9Q" alt="賀年中金幣、大金幣、金花生及金元寶" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="ecd9ad840a8938a8===../../uploads/whatsapp-image-2026-11-24-at-8-33-43-pm-da48e9.jpg">
+              <div class="p-5 flex flex-col flex-1 gap-2.5">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">HK$68.00／磅｜獨立箔紙包裝</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">金幣／金元寶系列</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant flex-1">中金幣約 108 粒、大金幣約 60 粒、金元寶約 67 粒／磅（±2 粒）。</p>
+                <button type="button" onclick="openProductModal(&#39;chinese-candy&#39;)" class="w-full min-h-[44px] px-4 py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">查看詳情</button>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGOL1V2xw4FgnTxFmYBm0f8HKL5dGMjetctyg_SS4ksIjPHUvKlZvNi8Kd8dTcpNHHQVkPr3NHPrSw1BeQQihaSQD6JqziYybIhsm8ypMSMsv9_6Q-YRVei_be4jUDiwbH1np0n469Iv5lvxiRJ37h8ambC9OADhuvNgil9bogssUjEzzlZs-XYurGOUi-bo2PdW-vUjg88SN1dj0PyfYbrNKWnkOxXUE8958n6nYIq5RJOM2MtfK7ymUm" alt="賀年零食禮袋" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="a6657cffa5fa0eac===../../images/product_gift_bag.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm">示意圖</span>
+              </div>
+              <div class="p-5 flex flex-col flex-1 gap-2.5">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">禮袋組合｜按預算配搭</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">賀年零食禮袋</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant flex-1">可自由配搭角仔、笑口棗及金幣朱古力，按機構預算報價。</p>
+                <button type="button" onclick="openProductModal(&#39;gift-bag&#39;)" class="w-full min-h-[44px] px-4 py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">查看詳情</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Piece-Count & Price Reference Box for Community & School Procurement -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-light-on-surface">每磅價錢及粒數參考（方便社區中心及學校點算人頭）</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">手工及秤重包裝會有輕微誤差（約 ±2 粒），方便機構按活動人數估算訂購磅數。</p>
+              </div>
+              <a href="../products/ProductCatalog.html" class="self-start md:self-auto font-label text-label-lg text-light-primary hover:underline">前往產品一覽加入清單 →</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">角仔（花生芝麻）</span>
+                <span class="font-title text-title-md text-light-on-surface">HK$46／磅</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">1 磅約 33 粒（±2 粒）</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">笑口棗</span>
+                <span class="font-title text-title-md text-light-on-surface">HK$46／磅</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">1 磅約 42 粒（±2 粒）</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">中金幣</span>
+                <span class="font-title text-title-md text-light-on-surface">HK$68／磅</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">1 磅約 108 粒（±2 粒）</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">大金幣</span>
+                <span class="font-title text-title-md text-light-on-surface">HK$68／磅</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">1 磅約 60 粒（±2 粒）</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">金元寶</span>
+                <span class="font-title text-title-md text-light-on-surface">HK$68／磅</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">1 磅約 67 粒（±2 粒）</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">金鷹朱古力（袋裝金幣）</span>
+                <span class="font-title text-title-md text-light-on-surface">HK$12／袋</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">獨立網袋裝，方便按份派發</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group Ordering Flow -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-12 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-primary">ORDER PROCESS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">團體訂購流程</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-secondary">01</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">挑選食品</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">依活動用途選擇獨立包裝食品或禮袋組合。</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-secondary">02</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">提供數量及活動日期</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">填寫機構聯絡資料及預計數量（未確定亦可先查詢）。</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-secondary">03</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">確認報價及交收安排</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">收取正式報價單，並確認門市自取或送貨細節。</p>
+            </div>
+          </div>
+          <div>
+            <a href="../group-order/GroupOrderInquiry.html" class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">索取報價</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-12 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-primary">FAQ</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">常見問題</h2>
+          </div>
+          <div class="flex flex-col gap-3 max-w-4xl">
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">1. 最低訂購量是多少？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">視乎產品及包裝而定，請向我們查詢（待商戶確認）。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">2. 獨立包裝規格如何？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">提供單件獨立包裝及整批包裝，詳細規格請向我們查詢。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">3. 食物成分及致敏原資料？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">角仔含有花生，笑口棗含有白芝麻，敏感者請特別留意；其他詳細成分資料可向我們查詢。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">4. 保質期及儲存方式？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">不同食品保質期各有不同，請向我們查詢（待商戶確認）。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">5. 截單日期？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">確實截單日視乎檔期而定，請向我們查詢。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">6. 取貨或送貨安排？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">買滿 HK$500 可享順豐免費送貨，未滿 HK$500 運費順豐到付。亦可於我們 3 間實體門市自取（屯門富泰商場 206 鋪、天水圍天澤商場 G10 鋪、天水圍天耀商場 LG09 鋪）。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">7. 正式報價單及收據？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">我們具備多個學校及社區團體合作經驗，可因應機構財務及核數要求提供合樣版的正式報價單及收據，方便機構 Claim 錢報銷。</p></div>
+            </details>
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none hover:bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface">8. 過數轉帳及付款方式？</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-light-surface-container"><p class="font-body text-body-md text-light-on-surface-variant">支援轉數快（FPS：107780058）或中銀戶口轉帳（01279400045421，帳戶名稱：Nice Water Snack Company Limited）。</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-12">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4" alt="御品味零食店" class="h-10 w-auto object-contain bg-light-surface-container-lowest px-2 py-0.5 rounded" data-stitch-original-src="ac750a5322b09e74===../../uploads/yummykinglogo-71ddef.jpg">
+            <span class="font-headline text-title-lg text-light-inverse-on-surface">御品味零食店</span>
+          </div>
+          <p class="font-body text-body-md text-light-inverse-on-surface">開業逾 20 年香港實體老店，專為幼稚園、學校、家長教師會、社區中心及非牟利機構提供中式零食及賀年食品團體訂購，可出合樣版單據方便機構報銷。</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-inverse-on-surface">網站導覽</h3>
+          <a href="HomeOptionC.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">首頁</a>
+          <a href="../products/ProductCatalog.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">產品一覽</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">團體訂購及查詢</a>
+          <a href="#faq" class="font-body text-body-md text-light-inverse-on-surface hover:underline">常見問題</a>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-inverse-on-surface">門市自取及聯絡</h3>
+          <p class="font-body text-body-md text-light-inverse-on-surface">電話／WhatsApp：6536 1497</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">屯門富泰商場 206 鋪</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">天水圍天澤商場 G10 鋪</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">天水圍天耀商場 LG09 鋪</p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://www.facebook.com/yummykinghk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm">FB：yummykinghk</a>
+            <a href="https://www.instagram.com/yummykinghongkong" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm">IG：yummykinghongkong</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-xl w-full overflow-hidden shadow-lg">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-light-outline-variant">
+        <h3 id="modal-title" class="font-headline text-title-lg text-light-on-surface">產品詳情</h3>
+        <button type="button" onclick="closeProductModal()" aria-label="關閉詳情" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col gap-4 max-h-[75vh] overflow-y-auto">
+        <img id="modal-img" src alt class="w-full aspect-[16/10] object-cover rounded">
+        <span id="modal-pack" class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"></span>
+        <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <div class="bg-light-surface-container-low rounded p-4 grid grid-cols-1 gap-2">
+          <div class="flex justify-between"><span class="font-label text-label-sm text-light-on-surface-variant">最低訂購量</span><span class="font-body text-body-md">請向我們查詢</span></div>
+          <div class="flex justify-between"><span class="font-label text-label-sm text-light-on-surface-variant">成分及致敏原</span><span class="font-body text-body-md">資料由商戶確認後提供</span></div>
+          <div class="flex justify-between"><span class="font-label text-label-sm text-light-on-surface-variant">保質期及儲存</span><span class="font-body text-body-md">請向我們查詢</span></div>
+        </div>
+        <div class="flex gap-3">
+          <a href="../products/ProductCatalog.html" class="flex-1 min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">前往產品一覽加入清單</a>
+          <button type="button" onclick="closeProductModal()" class="min-h-[44px] px-4 py-2.5 rounded border border-light-outline text-light-on-surface font-label text-label-lg">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="9f5c39ff41912646===../../uploads/whatsapp-image-2026-11-24-at-8-44-59-pm-4e4597.jpg|||bac29d787622c45d===../../uploads/whatsapp-image-2026-11-24-at-8-45-00-pm-46597f.jpg|||ecd9ad840a8938a8===../../uploads/whatsapp-image-2026-11-24-at-8-33-43-pm-da48e9.jpg|||a6657cffa5fa0eac===../../images/product_gift_bag.jpg">
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+    const modalData = {
+      'yau-gok': { title: '獨立包裝角仔（花生芝麻）', pack: 'HK$46.00／磅｜1 磅約 33 粒（±2 粒）', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoTN7CVyfRXE3U_pEA3l0EM4W9iJQVXydgKd_Kwc4U1AgeKcUYVAa7MjtUZVj6RWdFLHxjwz9NaJCjVlNQ58lLK0d8ESZyNEDDI4wWrg_Qa4mv-AzzfgrHICG_cnWBBCaftsFdghrpZAn1qViQPPo70Uv35WxY19i1KAPqb0-KWKXn7zRvHjRPYrv8iumvEQPdPMb2a8ocmoxO2jyUj6nihpWGZGkuyVpuow3PleNir22n2DDRVoJ5V_Gt', desc: '經典花生芝麻角仔，單件獨立密封包裝衛生方便，適合學校及社區機構按人頭派發。角仔含有花生，敏感者留意。' },
+      'siu-hau-jou': { title: '獨立包裝笑口棗', pack: 'HK$46.00／磅｜1 磅約 42 粒（±2 粒）', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBoOLq29ujQ40ZHiKLrpLc0oYXe9YLvLm04FqqGa7pYTjqWu4KIKv0GD5qbSc42QTeTKN6vIKDACjtWXVsNcwTM2ma5JJ0rmCF3i_EAuOiB0TSRUAgRYEu7vR8SZ3q_1msh4c2Yr4kBU84QR2SyUIfiQhW0vFsBidhAeA34DjqlAFJKUKIoIObWU4V3Z9jSXMzPnJJMUKZkFH8SRcCr5Z07Pf4mnPBfsVir3f5FjPY6kUZGaKkVmx_7TCSZ', desc: '傳統白芝麻笑口棗，單件獨立包裝，適合新春聚會、長者茶聚及校園分享。笑口棗有白芝麻，敏感者留意。' },
+      'chinese-candy': { title: '金幣／金元寶系列', pack: 'HK$68.00／磅｜獨立箔紙包裝', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfYfPDCjXdoEMYO-hhrUFl-TEiGKEOU-B0JdZLS2soBJ8Aev_d_TM_J-XKjT7EAbT8dPDkIXQ8hfN6D0FQ_jgeLfupH6seUc1PJl0omVTr-qeLY32BbOQFqmFUt-Jp9K9_c9tzgAkSmOqOQtAu4Tjl2TxGqNQYffFlTE7Hg-oeSEERZwMjYr9muvdNQQZTMlENcZO8y1OvQ9cMRTt3GvqxK38xk4NXYJ2IEnKXB8ZrseYEBYPWEd04Z9Q', desc: '中金幣 1 磅約 108 粒（±2 粒）、大金幣 1 磅約 60 粒（±2 粒）、金元寶 1 磅約 67 粒（±2 粒）。' },
+      'gift-bag': { title: '賀年零食禮袋（示意圖）', pack: '禮袋組合｜按預算配搭', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGOL1V2xw4FgnTxFmYBm0f8HKL5dGMjetctyg_SS4ksIjPHUvKlZvNi8Kd8dTcpNHHQVkPr3NHPrSw1BeQQihaSQD6JqziYybIhsm8ypMSMsv9_6Q-YRVei_be4jUDiwbH1np0n469Iv5lvxiRJ37h8ambC9OADhuvNgil9bogssUjEzzlZs-XYurGOUi-bo2PdW-vUjg88SN1dj0PyfYbrNKWnkOxXUE8958n6nYIq5RJOM2MtfK7ymUm', desc: '可按每份預算自由配搭角仔、笑口棗、金幣及金元寶。' }
+    };
+    function openProductModal(key) {
+      const item = modalData[key];
+      if (!item) return;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-pack').textContent = item.pack;
+      document.getElementById('modal-img').src = item.img;
+      document.getElementById('modal-img').alt = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+  </script>
+
+
+</body></html>

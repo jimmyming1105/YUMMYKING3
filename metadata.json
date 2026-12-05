@@ -1,0 +1,6 @@
+{
+  "name": "御品味零食店｜學校及社區機構團體訂購",
+  "description": "御品味零食店 20 年香港實體老店，提供獨立包裝角仔、笑口棗、中式糖果及賀年零食禮袋團體訂購與機構報價。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

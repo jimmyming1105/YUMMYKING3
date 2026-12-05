@@ -1,0 +1,771 @@
+<!DOCTYPE html><html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>產品一覽｜御品味零食店</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="68bd230d48d55932===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#C9973B',
+        'gold-tint': '#FFEED9',
+        'crimson-brand': '#9E1B24',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7E5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED9',
+        'light-on-secondary-container': '#5F4100',
+        'light-tertiary': '#003F52',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F4FF',
+        'light-on-tertiary-container': '#003545',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FEDAD8',
+        'light-on-surface-variant': '#59413F',
+        'light-outline': '#8D706E',
+        'light-outline-variant': '#E1BFBC',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB3AF',
+        'dark-primary': '#FFB3AF',
+        'dark-on-primary': '#68000E',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFAFAB',
+        'dark-secondary': '#F4BE5E',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#8A6000',
+        'dark-on-secondary-container': '#FFE4BE',
+        'dark-tertiary': '#8FCFEC',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#005871',
+        'dark-on-tertiary-container': '#8CCDE9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#59413F',
+        'dark-on-surface-variant': '#E1BFBC',
+        'dark-outline': '#A88987',
+        'dark-outline-variant': '#59413F',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#B12A30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif TC"', 'sans-serif'],
+        'headline': ['"Noto Serif TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '46px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-light-primary text-light-on-primary px-4 py-2 text-center">
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        賀年團體訂購查詢｜御品味零食店 20 年香港實體老店・支援學校及社區機構報價
+      </p>
+    </div>
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-6 h-18 py-2.5 flex items-center justify-between gap-4">
+        <a href="../home-c/HomeOptionC.html" class="flex items-center gap-3 shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4" alt="御品味零食店" class="h-11 w-auto object-contain" data-stitch-original-src="ac750a5322b09e74===../../uploads/yummykinglogo-71ddef.jpg">
+          <span class="font-headline text-title-lg text-light-on-surface hidden sm:inline" data-design-text-token="title-lg">御品味零食店</span>
+        </a>
+
+        <nav aria-label="主導覽列" class="hidden md:flex items-center gap-7">
+          <a href="../home-c/HomeOptionC.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">首頁</a>
+          <a href="ProductCatalog.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">產品一覽</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">團體訂購</a>
+          <a href="../home-c/HomeOptionC.html#faq" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">常見問題</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../group-order/GroupOrderInquiry.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">索取報價</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-4">
+        <nav class="flex flex-col gap-2">
+          <a href="../home-c/HomeOptionC.html" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">首頁</a>
+          <a href="ProductCatalog.html" class="px-3 py-2.5 rounded bg-light-surface-container-low font-label text-label-lg text-light-primary">產品一覽</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">團體訂購</a>
+          <a href="../home-c/HomeOptionC.html#faq" class="px-3 py-2.5 rounded hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">常見問題</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="mt-2 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">索取報價</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Inner Page Banner with light scrim for legible text -->
+      <section class="relative border-b border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB564GVWzJZUQ1wEHDKj3tEbAUWTItOdWBToT1fsasKZNlmfcici1D9YoIEeq8zVNjPIoM2J6zZUWHCNIpjRnai0cs_USi55InGWBls6ABte8eWdphncTtFeazyOrIf_hXJDyet7iseHQdEPm68avUiEkaulS8VFbZaFaiym2AtwngSfcdRBkuMGWGeOilEG-H5CfsBoEZ9rxkp3ykgz5e3OtRnCCo3FZ6i8iYqh3UBxd3hpUnVYHa_7Dlij42C" alt class="absolute inset-0 w-full h-full object-cover opacity-35" aria-hidden="true" data-stitch-original-src="a754072fab2de7c8===../../images/inner_banner_snacks.jpg">
+        <div class="relative bg-light-surface/75">
+          <div class="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-12 flex flex-col gap-3">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">PRODUCT CATALOG</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">
+              產品一覽｜賀年食品及中式零食
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl" data-design-text-token="body-lg">
+              可按分類或「獨立包裝」篩選產品，填寫預計數量並一次過加入報價清單，帶往團體訂購表單查詢。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Use-Case Notice (shown when navigated from Home Page activity cards) -->
+      <div id="use-case-banner" class="hidden max-w-[1200px] mx-auto px-4 md:px-6 pt-6">
+        <div class="bg-light-secondary-container text-light-on-secondary-container rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span id="use-case-text" class="font-label text-label-lg"></span>
+          <button type="button" onclick="clearUseCase()" class="font-label text-label-sm underline">顯示全部用途</button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <section class="max-w-[1200px] mx-auto px-4 md:px-6 pt-8 pb-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="產品分類">
+            <button type="button" data-cat="all" class="cat-btn min-h-[44px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">全部</button>
+            <button type="button" data-cat="pastry" class="cat-btn min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">角仔及笑口棗</button>
+            <button type="button" data-cat="candy" class="cat-btn min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">中式糖果</button>
+            <button type="button" data-cat="giftbag" class="cat-btn min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">禮袋組合</button>
+          </div>
+
+          <label class="inline-flex items-center gap-2.5 cursor-pointer bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-2.5 min-h-[44px]">
+            <input type="checkbox" id="individual-only-toggle" class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span class="font-label text-label-lg text-light-on-surface">只看獨立包裝</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Quote List Summary Bar -->
+      <section id="quote-bar" class="max-w-[1200px] mx-auto px-4 md:px-6 pb-6">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">shopping_bag</span>
+            <div class="flex flex-col">
+              <span id="quote-count-text" class="font-title text-title-md text-light-on-surface">報價清單：尚未加入產品</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">可選多款產品並一次過帶到團體訂購表單，或直接一鍵 WhatsApp 傳送</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="sendQuoteViaWhatsApp()" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+              <span>一鍵 WhatsApp 傳送清單</span>
+            </button>
+            <button type="button" onclick="goToInquiry()" class="min-h-[44px] px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors">
+              前往團體訂購表單
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section class="max-w-[1200px] mx-auto px-4 md:px-6 pb-12">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Cards rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-12">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mQ1qMrzlEK0x0RBK90ffzgZoL8jRiXGyK_jXmvWaBumwHFCtBt47rJoePUkuDPm-8WCLFoOHFjVhaX5s2YPy-W3W9FiKQgCBu8wh6NWtcUNXehlV2ObtK28IAMIeRy36ua1KUqNjfWH6uGD727spU8oO3w7CSv9zh7LqFytNID_qy15f6M3anCX05pykKNbRKIQuYt6MPOCnprGD94szDEGUM4S1pBqRwyf1rYiJZOBnZCf3IoVPe-4" alt="御品味零食店" class="h-10 w-auto object-contain bg-light-surface-container-lowest px-2 py-0.5 rounded" data-stitch-original-src="ac750a5322b09e74===../../uploads/yummykinglogo-71ddef.jpg">
+            <span class="font-headline text-title-lg text-light-inverse-on-surface">御品味零食店</span>
+          </div>
+          <p class="font-body text-body-md text-light-inverse-on-surface">開業逾 20 年香港實體老店，專為幼稚園、學校、家長教師會、社區中心及非牟利機構提供中式零食及賀年食品團體訂購，可出合樣版單據方便機構報銷。</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-inverse-on-surface">網站導覽</h3>
+          <a href="../home-c/HomeOptionC.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">首頁</a>
+          <a href="ProductCatalog.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">產品一覽</a>
+          <a href="../group-order/GroupOrderInquiry.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline">團體訂購及查詢</a>
+          <a href="../home-c/HomeOptionC.html#faq" class="font-body text-body-md text-light-inverse-on-surface hover:underline">常見問題</a>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-inverse-on-surface">門市自取及聯絡</h3>
+          <p class="font-body text-body-md text-light-inverse-on-surface">電話／WhatsApp：6536 1497</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">屯門富泰商場 206 鋪</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">天水圍天澤商場 G10 鋪</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface">天水圍天耀商場 LG09 鋪</p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://www.facebook.com/yummykinghk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm">FB：yummykinghk</a>
+            <a href="https://www.instagram.com/yummykinghongkong" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm">IG：yummykinghongkong</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-xl w-full overflow-hidden shadow-lg">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-light-outline-variant">
+        <h3 id="modal-title" class="font-headline text-title-lg text-light-on-surface">產品詳情</h3>
+        <button type="button" onclick="closeModal()" aria-label="關閉詳情" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col gap-4 max-h-[75vh] overflow-y-auto">
+        <img id="modal-img" src alt class="w-full aspect-[16/10] object-cover rounded">
+        <span id="modal-pack" class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"></span>
+        <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <div class="bg-light-surface-container-low rounded p-4 flex flex-col gap-2.5">
+          <div class="flex justify-between gap-4 border-b border-light-outline-variant pb-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">包裝規格（單件 vs 整批）</span>
+            <span id="modal-spec" class="font-body text-body-md text-light-on-surface text-right"></span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-light-outline-variant pb-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">最低訂購量</span>
+            <span class="font-body text-body-md text-light-on-surface">請向我們查詢（待商戶確認）</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-light-outline-variant pb-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">成分及致敏原</span>
+            <span class="font-body text-body-md text-light-on-surface">資料由商戶確認後填寫</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="font-label text-label-sm text-light-on-surface-variant">保質期及儲存方式</span>
+            <span class="font-body text-body-md text-light-on-surface">資料由商戶確認後填寫</span>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" id="modal-add-btn" class="flex-1 min-h-[44px] px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">加入報價清單</button>
+          <button type="button" onclick="closeModal()" class="min-h-[44px] px-4 py-2.5 rounded border border-light-outline text-light-on-surface font-label text-label-lg">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="9f5c39ff41912646===../../uploads/whatsapp-image-2026-11-24-at-8-44-59-pm-4e4597.jpg|||bac29d787622c45d===../../uploads/whatsapp-image-2026-11-24-at-8-45-00-pm-46597f.jpg|||ecd9ad840a8938a8===../../uploads/whatsapp-image-2026-11-24-at-8-33-43-pm-da48e9.jpg|||ecd9ad840a8938a8===../../uploads/whatsapp-image-2026-11-24-at-8-33-43-pm-da48e9.jpg|||ecd9ad840a8938a8===../../uploads/whatsapp-image-2026-11-24-at-8-33-43-pm-da48e9.jpg|||082a8e45991f4468===../../uploads/screenshot_20261204_171810_whatsappbusin-9abf1e.jpg|||a6657cffa5fa0eac===../../images/product_gift_bag.jpg">
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const products = [
+      {
+        id: 'yau-gok-single',
+        name: '獨立包裝角仔（花生芝麻）',
+        category: 'pastry',
+        individual: true,
+        isSample: false,
+        pricePerLb: 46,
+        piecesPerLb: 33,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoTN7CVyfRXE3U_pEA3l0EM4W9iJQVXydgKd_Kwc4U1AgeKcUYVAa7MjtUZVj6RWdFLHxjwz9NaJCjVlNQ58lLK0d8ESZyNEDDI4wWrg_Qa4mv-AzzfgrHICG_cnWBBCaftsFdghrpZAn1qViQPPo70Uv35WxY19i1KAPqb0-KWKXn7zRvHjRPYrv8iumvEQPdPMb2a8ocmoxO2jyUj6nihpWGZGkuyVpuow3PleNir22n2DDRVoJ5V_Gt',
+        packLabel: 'HK$46.00／磅｜單件獨立包裝',
+        pieceCount: '1 磅約 33 粒（±2 粒左右）',
+        spec: '單件透明獨立包裝・HK$46.00／磅（1 磅約 33 粒 ±2 粒）',
+        allergen: '角仔含有花生，敏感者留意',
+        desc: '經典花生芝麻角仔，單件獨立密封包裝衛生方便，適合學校、幼稚園及社區中心按人頭派發。',
+        uses: ['school', 'community']
+      },
+      {
+        id: 'siu-hau-jou-single',
+        name: '獨立包裝笑口棗',
+        category: 'pastry',
+        individual: true,
+        isSample: false,
+        pricePerLb: 46,
+        piecesPerLb: 42,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBoOLq29ujQ40ZHiKLrpLc0oYXe9YLvLm04FqqGa7pYTjqWu4KIKv0GD5qbSc42QTeTKN6vIKDACjtWXVsNcwTM2ma5JJ0rmCF3i_EAuOiB0TSRUAgRYEu7vR8SZ3q_1msh4c2Yr4kBU84QR2SyUIfiQhW0vFsBidhAeA34DjqlAFJKUKIoIObWU4V3Z9jSXMzPnJJMUKZkFH8SRcCr5Z07Pf4mnPBfsVir3f5FjPY6kUZGaKkVmx_7TCSZ',
+        packLabel: 'HK$46.00／磅｜單件獨立包裝',
+        pieceCount: '1 磅約 42 粒（±2 粒左右）',
+        spec: '單件透明獨立包裝・HK$46.00／磅（1 磅約 42 粒 ±2 粒）',
+        allergen: '笑口棗有白芝麻，敏感者留意',
+        desc: '傳統白芝麻笑口棗，獨立小包裝易於分派，適合課堂體驗、長者茶聚及新春活動。',
+        uses: ['school', 'community']
+      },
+      {
+        id: 'gold-coin-medium',
+        name: '中金幣（賀年金幣朱古力）',
+        category: 'candy',
+        individual: true,
+        isSample: false,
+        pricePerLb: 68,
+        piecesPerLb: 108,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfYfPDCjXdoEMYO-hhrUFl-TEiGKEOU-B0JdZLS2soBJ8Aev_d_TM_J-XKjT7EAbT8dPDkIXQ8hfN6D0FQ_jgeLfupH6seUc1PJl0omVTr-qeLY32BbOQFqmFUt-Jp9K9_c9tzgAkSmOqOQtAu4Tjl2TxGqNQYffFlTE7Hg-oeSEERZwMjYr9muvdNQQZTMlENcZO8y1OvQ9cMRTt3GvqxK38xk4NXYJ2IEnKXB8ZrseYEBYPWEd04Z9Q',
+        packLabel: 'HK$68.00／磅｜獨立箔紙包裝',
+        pieceCount: '1 磅約 108 粒（±2 粒左右）',
+        spec: '金色箔紙獨立包裝・HK$68.00／磅（1 磅約 108 粒 ±2 粒）',
+        desc: '細粒裝賀年中金幣，每磅粒數多，特別適合幼稚園、小學派發利是小禮物或全盒添置。',
+        uses: ['school', 'community']
+      },
+      {
+        id: 'gold-coin-large',
+        name: '大金幣（賀年金幣朱古力）',
+        category: 'candy',
+        individual: true,
+        isSample: false,
+        pricePerLb: 68,
+        piecesPerLb: 60,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfYfPDCjXdoEMYO-hhrUFl-TEiGKEOU-B0JdZLS2soBJ8Aev_d_TM_J-XKjT7EAbT8dPDkIXQ8hfN6D0FQ_jgeLfupH6seUc1PJl0omVTr-qeLY32BbOQFqmFUt-Jp9K9_c9tzgAkSmOqOQtAu4Tjl2TxGqNQYffFlTE7Hg-oeSEERZwMjYr9muvdNQQZTMlENcZO8y1OvQ9cMRTt3GvqxK38xk4NXYJ2IEnKXB8ZrseYEBYPWEd04Z9Q',
+        packLabel: 'HK$68.00／磅｜獨立箔紙包裝',
+        pieceCount: '1 磅約 60 粒（±2 粒左右）',
+        spec: '金色箔紙獨立包裝・HK$68.00／磅（1 磅約 60 粒 ±2 粒）',
+        desc: '大尺寸賀年大金幣，賣相大方得體，適合禮物包配搭及節慶活動派發。',
+        uses: ['school', 'community']
+      },
+      {
+        id: 'gold-ingot',
+        name: '金元寶（賀年朱古力）',
+        category: 'candy',
+        individual: true,
+        isSample: false,
+        pricePerLb: 68,
+        piecesPerLb: 67,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfYfPDCjXdoEMYO-hhrUFl-TEiGKEOU-B0JdZLS2soBJ8Aev_d_TM_J-XKjT7EAbT8dPDkIXQ8hfN6D0FQ_jgeLfupH6seUc1PJl0omVTr-qeLY32BbOQFqmFUt-Jp9K9_c9tzgAkSmOqOQtAu4Tjl2TxGqNQYffFlTE7Hg-oeSEERZwMjYr9muvdNQQZTMlENcZO8y1OvQ9cMRTt3GvqxK38xk4NXYJ2IEnKXB8ZrseYEBYPWEd04Z9Q',
+        packLabel: 'HK$68.00／磅｜獨立箔紙包裝',
+        pieceCount: '1 磅約 67 粒（±2 粒左右）',
+        spec: '金色元寶獨立包裝・HK$68.00／磅（1 磅約 67 粒 ±2 粒）',
+        desc: '金元寶造型喜慶應節，適合社區中心長者聚會、機構迎春活動及禮袋點綴。',
+        uses: ['school', 'community']
+      },
+      {
+        id: 'golden-eagle-bag',
+        name: '金鷹朱古力（袋裝金幣）',
+        category: 'candy',
+        individual: true,
+        isSample: false,
+        pricePerLb: null,
+        piecesPerLb: null,
+        pricePerBag: 12,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDBFaRHdk0TA56fYC9Mv9ElzAEolKnLHyN3Z4F_N-owRFdHbLEkkHfbKc9yXhy33eSOuw_PESJvA8QdZXzV591UwOZdRj_FFNQV6P6oXPBpu65CaoVahj2a6ICSx7y2j3EGAmfGr_bQJzUJQj5_-xUDggc3G0j-2cq2_LVylH8dcfIHNRhH_ssE7kPHsixoU_iHjz89tBHAR_Ue5KFnj5WjC5KMhIjegl0d9fRyPoH1Wuz25EHuhO06lo00',
+        imgClass: 'object-cover object-[50%_33%]',
+        packLabel: 'HK$12.00／袋｜網袋獨立金幣',
+        pieceCount: '每袋獨立網袋裝（HK$12／袋）',
+        spec: 'HK$12.00／袋・適合幼稚園、小學及社區活動派發',
+        desc: '金鷹袋裝金幣朱古力，每袋 HK$12，網袋包裝方便派發或放入賀年禮物包。',
+        uses: ['school', 'community', 'giftbag']
+      },
+      {
+        id: 'gift-bag-standard',
+        name: '賀年零食禮袋（可按預算配搭）',
+        category: 'giftbag',
+        individual: true,
+        isSample: true,
+        pricePerLb: null,
+        piecesPerLb: null,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGOL1V2xw4FgnTxFmYBm0f8HKL5dGMjetctyg_SS4ksIjPHUvKlZvNi8Kd8dTcpNHHQVkPr3NHPrSw1BeQQihaSQD6JqziYybIhsm8ypMSMsv9_6Q-YRVei_be4jUDiwbH1np0n469Iv5lvxiRJ37h8ambC9OADhuvNgil9bogssUjEzzlZs-XYurGOUi-bo2PdW-vUjg88SN1dj0PyfYbrNKWnkOxXUE8958n6nYIq5RJOM2MtfK7ymUm',
+        packLabel: '禮袋組合｜內含獨立包裝',
+        pieceCount: '可自由配搭角仔、笑口棗、金幣／元寶',
+        spec: '按每份預算及人數配搭（歡迎聯絡查詢）',
+        desc: '預先配搭多款獨立包裝賀年食品，省卻機構自行分裝時間，適合親子同樂日及會員禮品。',
+        uses: ['giftbag', 'school', 'community']
+      }
+    ];
+
+    function calcOrderFromPieces(pieces, piecesPerLb, pricePerLb) {
+      const n = Number(pieces);
+      if (!Number.isFinite(n) || n <= 0 || !piecesPerLb || !pricePerLb) return null;
+      const lbs = Math.max(0.5, Math.ceil((n / piecesPerLb) * 2) / 2);
+      const subtotal = lbs * pricePerLb;
+      return { pieces: Math.round(n), lbs, subtotal };
+    }
+
+    function calcOrderFromBags(bags, pricePerBag) {
+      const n = Number(bags);
+      if (!Number.isFinite(n) || n <= 0 || !pricePerBag) return null;
+      const qty = Math.round(n);
+      return { bags: qty, subtotal: qty * pricePerBag };
+    }
+
+    function formatPounds(lbs) {
+      if (lbs === 0.5) return '半磅';
+      if (lbs % 1 === 0) return `${lbs} 磅`;
+      return `${Math.floor(lbs)} 磅半`;
+    }
+
+    let activeCategory = 'all';
+    let individualOnly = false;
+    let activeUse = null;
+    let quoteList = [];
+
+    try {
+      const saved = localStorage.getItem('hk_snack_quote_list');
+      if (saved) quoteList = JSON.parse(saved);
+    } catch (e) {}
+
+    // Check URL params (?use=school|community|giftbag)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const useParam = params.get('use');
+      if (useParam) {
+        activeUse = useParam;
+        const banner = document.getElementById('use-case-banner');
+        const text = document.getElementById('use-case-text');
+        const labels = {
+          school: '已為您篩選適合「學校新春活動」的產品（獨立包裝為主）',
+          community: '已為您篩選適合「社區中心節日派發」的產品',
+          giftbag: '已為您篩選適合「機構禮物包」的禮袋組合'
+        };
+        if (labels[useParam]) {
+          text.textContent = labels[useParam];
+          banner.classList.remove('hidden');
+        }
+        if (useParam === 'giftbag') activeCategory = 'giftbag';
+        if (useParam === 'school') {
+          individualOnly = true;
+          document.getElementById('individual-only-toggle').checked = true;
+        }
+      }
+    } catch (e) {}
+
+    function clearUseCase() {
+      activeUse = null;
+      activeCategory = 'all';
+      individualOnly = false;
+      document.getElementById('individual-only-toggle').checked = false;
+      document.getElementById('use-case-banner').classList.add('hidden');
+      updateCatButtons();
+      renderProducts();
+    }
+
+    function updateCatButtons() {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isSelected = btn.dataset.cat === activeCategory;
+        btn.className = isSelected
+          ? 'cat-btn min-h-[44px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors'
+          : 'cat-btn min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors';
+      });
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        updateCatButtons();
+        renderProducts();
+      });
+    });
+
+    document.getElementById('individual-only-toggle').addEventListener('change', (e) => {
+      individualOnly = e.target.checked;
+      renderProducts();
+    });
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = products.filter(p => {
+        if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+        if (individualOnly && !p.individual) return false;
+        if (activeUse && !p.uses.includes(activeUse)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 text-center"><p class="font-body text-body-lg text-light-on-surface-variant">沒有符合篩選條件的產品，請重設篩選條件再試。</p></div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isNumberInput = Boolean(p.piecesPerLb || p.pricePerBag);
+        const qtyLabel = p.piecesPerLb ? '預計粒數' : (p.pricePerBag ? '預計袋數' : '預計數量');
+        const qtyPlaceholder = p.piecesPerLb
+          ? `例如：${p.piecesPerLb} 粒（最低半磅）`
+          : (p.pricePerBag ? '例如：10 袋（$12／袋）' : '例如：50 份 或 未確定');
+        const estDefault = p.piecesPerLb
+          ? '輸入粒數自動換算磅數（最低半磅）及金額'
+          : (p.pricePerBag ? '輸入袋數自動計算金額（HK$12.00／袋）' : '禮袋按每份預算配搭，將另行報價');
+        return `
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
+          <div class="relative w-full aspect-[4/3] overflow-hidden shrink-0 bg-light-surface-container" style="aspect-ratio: 4 / 3;">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full ${p.imgClass || 'object-cover object-center'}">
+            ${p.isSample ? '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm">示意圖</span>' : ''}
+          </div>
+          <div class="p-5 flex flex-col flex-1 gap-3">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">${p.packLabel}</span>
+            <h2 class="font-title text-title-lg text-light-on-surface">${p.name}</h2>
+            <p class="font-label text-label-sm text-light-primary bg-light-surface-container-low px-3 py-1.5 rounded">粒數參考：${p.pieceCount}</p>
+            ${p.allergen ? `<p class="font-label text-label-sm text-light-error bg-light-error-container/50 px-3 py-1.5 rounded">${p.allergen}</p>` : ''}
+            <p class="font-body text-body-md text-light-on-surface-variant flex-1">${p.desc}</p>
+            <div class="pt-2 border-t border-light-surface-container flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <label class="font-label text-label-sm text-light-on-surface-variant shrink-0" for="qty-${p.id}">${qtyLabel}</label>
+                <input id="qty-${p.id}" type="${isNumberInput ? 'number' : 'text'}" ${isNumberInput ? 'min="1" step="1"' : ''} oninput="updateCardEstimate('${p.id}')" placeholder="${qtyPlaceholder}" class="w-full min-h-[40px] px-3 py-1.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+              </div>
+              <p id="est-${p.id}" class="font-label text-label-sm text-light-on-surface-variant min-h-[20px]">
+                ${estDefault}
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button type="button" onclick="openModal('${p.id}')" class="min-h-[44px] px-3 py-2 rounded border border-light-outline text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">查看詳情</button>
+                <button type="button" onclick="addToQuote('${p.id}')" class="min-h-[44px] px-3 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">加入報價清單</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function updateCardEstimate(id) {
+      const p = products.find(item => item.id === id);
+      const estEl = document.getElementById('est-' + id);
+      const qtyInput = document.getElementById('qty-' + id);
+      if (!p || !estEl || !qtyInput) return;
+      if (p.piecesPerLb) {
+        const calc = calcOrderFromPieces(qtyInput.value.trim(), p.piecesPerLb, p.pricePerLb);
+        if (!calc) {
+          estEl.className = 'font-label text-label-sm text-light-on-surface-variant min-h-[20px]';
+          estEl.textContent = '輸入粒數自動換算磅數（最低半磅）及金額';
+        } else {
+          estEl.className = 'font-label text-label-sm text-light-primary min-h-[20px]';
+          estEl.textContent = `需訂購：${formatPounds(calc.lbs)}（約 HK$${calc.subtotal.toFixed(2)}）`;
+        }
+      } else if (p.pricePerBag) {
+        const calc = calcOrderFromBags(qtyInput.value.trim(), p.pricePerBag);
+        if (!calc) {
+          estEl.className = 'font-label text-label-sm text-light-on-surface-variant min-h-[20px]';
+          estEl.textContent = '輸入袋數自動計算金額（HK$12.00／袋）';
+        } else {
+          estEl.className = 'font-label text-label-sm text-light-primary min-h-[20px]';
+          estEl.textContent = `需訂購：${calc.bags} 袋（共 HK$${calc.subtotal.toFixed(2)}）`;
+        }
+      }
+    }
+
+    function addToQuote(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const qtyInput = document.getElementById('qty-' + id);
+      const rawVal = qtyInput && qtyInput.value.trim() ? qtyInput.value.trim() : '';
+      const calcPieces = p.piecesPerLb ? calcOrderFromPieces(rawVal, p.piecesPerLb, p.pricePerLb) : null;
+      const calcBags = p.pricePerBag ? calcOrderFromBags(rawVal, p.pricePerBag) : null;
+
+      let entry;
+      if (calcPieces) {
+        const lbsText = formatPounds(calcPieces.lbs);
+        entry = {
+          id: p.id,
+          name: p.name,
+          pieces: calcPieces.pieces,
+          piecesPerLb: p.piecesPerLb,
+          pricePerLb: p.pricePerLb,
+          lbs: calcPieces.lbs,
+          subtotal: calcPieces.subtotal,
+          qty: `${calcPieces.pieces} 粒（需 ${lbsText}・HK$${calcPieces.subtotal.toFixed(2)}）`,
+          undetermined: false
+        };
+      } else if (calcBags) {
+        entry = {
+          id: p.id,
+          name: p.name,
+          bags: calcBags.bags,
+          pricePerBag: p.pricePerBag,
+          lbs: 0,
+          subtotal: calcBags.subtotal,
+          qty: `${calcBags.bags} 袋（HK$${calcBags.subtotal.toFixed(2)}）`,
+          undetermined: false
+        };
+      } else if (rawVal && rawVal !== '未確定') {
+        entry = {
+          id: p.id,
+          name: p.name,
+          pieces: null,
+          piecesPerLb: p.piecesPerLb,
+          pricePerLb: p.pricePerLb,
+          pricePerBag: p.pricePerBag || null,
+          lbs: 0,
+          subtotal: 0,
+          qty: rawVal,
+          undetermined: false
+        };
+      } else {
+        entry = {
+          id: p.id,
+          name: p.name,
+          pieces: null,
+          piecesPerLb: p.piecesPerLb,
+          pricePerLb: p.pricePerLb,
+          pricePerBag: p.pricePerBag || null,
+          lbs: 0,
+          subtotal: 0,
+          qty: '未確定',
+          undetermined: true
+        };
+      }
+
+      const existingIdx = quoteList.findIndex(item => item.id === id);
+      if (existingIdx >= 0) {
+        quoteList[existingIdx] = entry;
+      } else {
+        quoteList.push(entry);
+      }
+      saveQuoteList();
+      updateQuoteBar();
+    }
+
+    function saveQuoteList() {
+      try {
+        localStorage.setItem('hk_snack_quote_list', JSON.stringify(quoteList));
+      } catch (e) {}
+    }
+
+    function updateQuoteBar() {
+      const text = document.getElementById('quote-count-text');
+      if (quoteList.length === 0) {
+        text.textContent = '報價清單：尚未加入產品';
+        return;
+      }
+      let total = 0;
+      let hasUnpriced = false;
+      const names = quoteList.map(i => {
+        if (i.subtotal && i.subtotal > 0) {
+          total += i.subtotal;
+        } else {
+          hasUnpriced = true;
+        }
+        return `${i.name}（${i.qty}）`;
+      }).join('、');
+      const shippingNote = total >= 500
+        ? '（已滿 $500 享順豐免費送貨）'
+        : (total > 0 ? `（未滿 $500 順豐到付，差 HK$${(500 - total).toFixed(2)} 免運）` : '');
+      const totalSuffix = total > 0
+        ? `｜預計總數價錢：HK$${total.toFixed(2)}${hasUnpriced ? '（未含待報價項目）' : ''}${shippingNote}`
+        : '';
+      text.textContent = `已選 ${quoteList.length} 款產品：${names}${totalSuffix}`;
+    }
+
+    function sendQuoteViaWhatsApp() {
+      let total = 0;
+      const listText = quoteList.length > 0
+        ? quoteList.map((i, idx) => {
+            if (i.subtotal && i.subtotal > 0) total += i.subtotal;
+            return `${idx + 1}. ${i.name}（${i.qty}）`;
+          }).join('\n')
+        : '（尚未於網頁加入特定產品，想先查詢團體訂購詳情）';
+      const totalLine = total > 0 ? `\n預計總數價錢：HK$${total.toFixed(2)}` : '';
+      const msg = `你好！我想查詢賀年及中式零食團體訂購報價：\n\n【已選產品清單】\n${listText}${totalLine}\n\n請問可否提供相關報價及交收安排？`;
+      window.open('https://wa.me/85265361497?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    function goToInquiry() {
+      saveQuoteList();
+      window.location.href = '../group-order/GroupOrderInquiry.html';
+    }
+
+    function openModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-img').src = p.img;
+      document.getElementById('modal-img').alt = p.name;
+      document.getElementById('modal-pack').textContent = p.packLabel;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-spec').textContent = `${p.spec}｜${p.pieceCount}`;
+      document.getElementById('modal-add-btn').onclick = () => { addToQuote(p.id); closeModal(); };
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    updateCatButtons();
+    renderProducts();
+    updateQuoteBar();
+  </script>
+
+
+</body></html>
