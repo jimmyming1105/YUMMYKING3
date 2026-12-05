@@ -1,6 +1,7 @@
 import { ReactNode, useState } from 'react';
 import { BRAND_LOGO_URL, UseCase } from '../data/products';
 import { ResilientImage } from './ResilientImage';
+import { FacebookLogo, InstagramLogo, WhatsAppLogo } from './SocialIcons';
 
 export type PageRoute = 'home' | 'catalog' | 'group-order';
 
@@ -173,7 +174,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
       <main className="flex-1">{children}</main>
 
       {/* Shared Footer */}
-      <footer className="bg-light-inverse-surface text-light-inverse-on-surface py-12">
+      <footer className="bg-light-inverse-surface text-light-inverse-on-surface pt-12 pb-20">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 flex flex-col gap-3">
             <div className="flex items-center gap-3">
@@ -235,27 +236,43 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
             <p className="font-body text-body-md text-light-inverse-on-surface">
               天水圍天耀商場 LG09 鋪
             </p>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="https://www.facebook.com/yummykinghk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm"
+                aria-label="Facebook：yummykinghk"
+                title="FB：yummykinghk"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-md bg-light-surface-container-lowest/10 border border-light-outline hover:bg-light-surface-container-lowest/20 transition-colors"
               >
-                FB：yummykinghk
+                <FacebookLogo className="w-6 h-6" />
               </a>
               <a
                 href="https://www.instagram.com/yummykinghongkong"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-3 py-1.5 rounded border border-light-outline text-light-inverse-on-surface hover:bg-light-on-surface/10 font-label text-label-sm"
+                aria-label="Instagram：yummykinghongkong"
+                title="IG：yummykinghongkong"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-md bg-light-surface-container-lowest/10 border border-light-outline hover:bg-light-surface-container-lowest/20 transition-colors"
               >
-                IG：yummykinghongkong
+                <InstagramLogo className="w-6 h-6" />
               </a>
             </div>
           </div>
         </div>
       </footer>
+
+      {/* Floating Bottom-Left WhatsApp Button (Mobile & Desktop) */}
+      <a
+        href="https://wa.me/85265361497"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="立即 WhatsApp 6536 1497"
+        className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg border border-white/25 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap"
+      >
+        <WhatsAppLogo className="w-5 h-5 shrink-0" />
+        <span className="font-label text-label-lg tabular-nums">WhatsApp 6536 1497</span>
+      </a>
     </div>
   );
 }

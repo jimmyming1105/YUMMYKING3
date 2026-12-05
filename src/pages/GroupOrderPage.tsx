@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { PageRoute } from '../components/Layout';
 import { ResilientImage } from '../components/ResilientImage';
+import { FacebookLogo, InstagramLogo } from '../components/SocialIcons';
 import { DELIVERY_OPTIONS, INNER_BANNER_URL, STORES, UseCase } from '../data/products';
 import {
   buildInquiryWhatsAppUrl,
@@ -818,22 +819,26 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <div className="flex items-center gap-3 pt-1">
                 <a
                   href="https://www.facebook.com/yummykinghk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
+                  aria-label="Facebook：yummykinghk"
+                  title="FB：yummykinghk"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded border border-light-outline bg-light-surface-container-lowest hover:border-light-primary transition-colors"
                 >
-                  FB：yummykinghk
+                  <FacebookLogo className="w-6 h-6" />
                 </a>
                 <a
                   href="https://www.instagram.com/yummykinghongkong"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
+                  aria-label="Instagram：yummykinghongkong"
+                  title="IG：yummykinghongkong"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded border border-light-outline bg-light-surface-container-lowest hover:border-light-primary transition-colors"
                 >
-                  IG：yummykinghongkong
+                  <InstagramLogo className="w-6 h-6" />
                 </a>
               </div>
             </div>

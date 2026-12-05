@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PageRoute } from '../components/Layout';
 import { ProductModal, ProductModalContent } from '../components/ProductModal';
 import { ResilientImage } from '../components/ResilientImage';
+import { FacebookLogo, InstagramLogo } from '../components/SocialIcons';
 import {
   DELIVERY_RECORDS,
   FAQ_ITEMS,
@@ -250,17 +251,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href="https://www.facebook.com/yummykinghk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
+                aria-label="Facebook：yummykinghk"
+                title="FB：yummykinghk"
+                className="inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline bg-light-surface-container-lowest hover:border-light-primary transition-colors"
               >
-                FB：yummykinghk
+                <FacebookLogo className="w-6 h-6" />
               </a>
               <a
                 href="https://www.instagram.com/yummykinghongkong"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
+                aria-label="Instagram：yummykinghongkong"
+                title="IG：yummykinghongkong"
+                className="inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline bg-light-surface-container-lowest hover:border-light-primary transition-colors"
               >
-                IG：yummykinghongkong
+                <InstagramLogo className="w-6 h-6" />
               </a>
               <a
                 href="https://wa.me/85265361497"
