@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DeliveryRecordVisual } from '../components/DeliveryRecordVisual';
 import { PageRoute } from '../components/Layout';
 import { ProductModal, ProductModalContent } from '../components/ProductModal';
 import { ResilientImage } from '../components/ResilientImage';
@@ -315,11 +316,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm"
               >
                 <div className="relative w-full aspect-[4/3] overflow-hidden shrink-0 bg-light-surface-container">
-                  <ResilientImage
-                    src={rec.img}
-                    alt={rec.alt}
-                    className="w-full h-full object-cover object-center"
-                  />
+                  <DeliveryRecordVisual id={rec.id} />
                 </div>
                 <div className="p-4 flex flex-col gap-1">
                   <h3 className="font-title text-title-md text-light-on-surface">{rec.title}</h3>
@@ -412,7 +409,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {/* Card 3: Chinese Candy */}
             <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
               <ResilientImage
-                src={PRODUCTS[2].img}
+                src="/assets/aistudio/real_gold_coins.jpg"
                 alt="賀年中金幣、大金幣、金花生及金元寶"
                 className="w-full aspect-[4/3] object-cover"
               />
@@ -420,9 +417,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span className="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
                   HK$68.00／磅｜獨立箔紙包裝
                 </span>
-                <h3 className="font-title text-title-lg text-light-on-surface">金幣／金元寶系列</h3>
+                <h3 className="font-title text-title-lg text-light-on-surface">
+                  金幣／金元寶／金花生系列
+                </h3>
                 <p className="font-body text-body-md text-light-on-surface-variant flex-1">
-                  中金幣約 108 粒、大金幣約 60 粒、金元寶約 67 粒／磅（±2 粒）。
+                  中金幣約 108 粒、大金幣約 60 粒、金元寶約 67 粒／磅（±2 粒），另有金花生歡迎查詢。
                 </p>
                 <button
                   type="button"
@@ -438,7 +437,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full shadow-sm">
               <div className="relative">
                 <ResilientImage
-                  src={PRODUCTS[6].img}
+                  src="/assets/aistudio/real_gift_bag_collage.jpg"
                   alt="賀年零食禮袋"
                   className="w-full aspect-[4/3] object-cover"
                 />

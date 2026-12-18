@@ -282,7 +282,9 @@ export function CatalogPage({
                 ? `例如：${p.piecesPerLb} 粒（最低半磅）`
                 : p.pricePerBag
                   ? '例如：10 袋（$12／袋）'
-                  : '例如：50 份 或 未確定';
+                  : p.category === 'giftbag'
+                    ? '例如：50 份 或 未確定'
+                    : '例如：2 磅 或 50 粒';
 
               const rawVal = qtyInputs[p.id] ?? '';
               const calcPieces = p.piecesPerLb
@@ -292,7 +294,10 @@ export function CatalogPage({
                 ? calcOrderFromBags(rawVal.trim(), p.pricePerBag)
                 : null;
 
-              let estimateText = '禮袋按每份預算配搭，將另行報價';
+              let estimateText =
+                p.category === 'giftbag'
+                  ? '禮袋按每份預算配搭，將另行報價'
+                  : '填寫預計數量後將由專人確認粒數及報價';
               let hasCalculated = false;
               if (p.piecesPerLb) {
                 if (calcPieces) {
