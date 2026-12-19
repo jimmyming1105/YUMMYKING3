@@ -255,16 +255,21 @@ export function buildInquiryWhatsAppUrl(params: {
   const totalLine =
     totalPrice > 0 ? `\n預計總數價錢：HK$${totalPrice.toFixed(2)}` : '';
 
+  const detailsLines: string[] = [];
+  if (params.orgName.trim()) detailsLines.push(`機構／學校：${params.orgName.trim()}`);
+  if (params.contactName.trim()) detailsLines.push(`聯絡人：${params.contactName.trim()}`);
+  if (params.contactInfo.trim()) detailsLines.push(`聯絡方式：${params.contactInfo.trim()}`);
+  if (params.eventDate.trim()) detailsLines.push(`活動日期：${params.eventDate.trim()}`);
+  if (params.delivery.trim()) detailsLines.push(`取貨／送貨：${params.delivery.trim()}`);
+
+  const detailsSection =
+    detailsLines.length > 0 ? `\n\n【補充資料】\n${detailsLines.join('\n')}` : '';
+  const remarksLine = params.remarks.trim() ? `\n\n【備註】${params.remarks.trim()}` : '';
+
   const msg =
-    `你好！我想查詢團體訂購報價：\n\n` +
-    `【機構資料】\n` +
-    `機構／學校：${params.orgName.trim() || '未填寫'}\n` +
-    `聯絡人：${params.contactName.trim() || '未填寫'}\n` +
-    `聯絡方式：${params.contactInfo.trim() || '未填寫'}\n` +
-    `活動日期：${params.eventDate || '未填寫'}\n` +
-    `取貨／送貨：${params.delivery || '未確定'}\n\n` +
-    `【查詢產品清單】\n${itemSummary}${totalLine}\n\n` +
-    `【備註】${params.remarks.trim() || '無'}`;
+    `你好！我想查詢賀年及中式零食訂購報價：\n\n` +
+    `【查詢產品清單】\n${itemSummary}${totalLine}` +
+    `${detailsSection}${remarksLine}`;
 
   return 'https://wa.me/85265361497?text=' + encodeURIComponent(msg);
 }

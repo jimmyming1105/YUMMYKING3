@@ -369,7 +369,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   獨立包裝角仔（花生芝麻）
                 </h3>
                 <p className="font-body text-body-md text-light-on-surface-variant flex-1">
-                  1 磅約 33 粒（±2 粒），獨立密封包裝。角仔內含有花生，敏感者留意。
+                  1 磅約 33 粒（±2 粒），獨立密封包裝，內含花生。
                 </p>
                 <button
                   type="button"
@@ -394,7 +394,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </span>
                 <h3 className="font-title text-title-lg text-light-on-surface">獨立包裝笑口棗</h3>
                 <p className="font-body text-body-md text-light-on-surface-variant flex-1">
-                  1 磅約 42 粒（±2 粒），白芝麻香脆。笑口棗有白芝麻，敏感者留意。
+                  1 磅約 42 粒（±2 粒），白芝麻香脆，獨立密封包裝。
                 </p>
                 <button
                   type="button"

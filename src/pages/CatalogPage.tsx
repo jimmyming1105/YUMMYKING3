@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PageRoute } from '../components/Layout';
 import { ProductModal, ProductModalContent } from '../components/ProductModal';
 import { ResilientImage } from '../components/ResilientImage';
+import { WhatsAppLogo } from '../components/SocialIcons';
 import { INNER_BANNER_URL, Product, ProductCategory, PRODUCTS, UseCase } from '../data/products';
 import {
   buildCatalogWhatsAppUrl,
@@ -227,7 +228,7 @@ export function CatalogPage({
                 {quoteSummaryText}
               </span>
               <span className="font-body text-body-md text-light-on-surface-variant">
-                可選多款產品並一次過帶到團體訂購表單，或直接一鍵 WhatsApp 傳送
+                加入貨單後，直接按綠色「WhatsApp 傳送貨單」即可聯絡店主（唔洗填日期或電郵）
               </span>
             </div>
           </div>
@@ -236,19 +237,17 @@ export function CatalogPage({
               href={buildCatalogWhatsAppUrl(quoteList)}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-label-lg transition-colors whitespace-nowrap shadow-sm"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                chat
-              </span>
-              <span>一鍵 WhatsApp 傳送清單</span>
+              <WhatsAppLogo className="w-5 h-5 shrink-0" />
+              <span>立即 WhatsApp 傳送貨單</span>
             </a>
             <button
               type="button"
               onClick={() => onNavigate('group-order')}
-              className="min-h-[44px] px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-5 py-2.5 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors whitespace-nowrap"
             >
-              前往團體訂購表單
+              查看／修改貨單
             </button>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { PageRoute } from '../components/Layout';
 import { ResilientImage } from '../components/ResilientImage';
-import { FacebookLogo, InstagramLogo } from '../components/SocialIcons';
+import { FacebookLogo, InstagramLogo, WhatsAppLogo } from '../components/SocialIcons';
 import { DELIVERY_OPTIONS, INNER_BANNER_URL, STORES, UseCase } from '../data/products';
 import {
   buildInquiryWhatsAppUrl,
@@ -29,13 +29,9 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
   const [errors, setErrors] = useState<{
     orgName: boolean;
     contactName: boolean;
-    contactInfo: boolean;
-    eventDate: boolean;
   }>({
     orgName: false,
     contactName: false,
-    contactInfo: false,
-    eventDate: false,
   });
 
   const [hasBannerError, setHasBannerError] = useState(false);
@@ -164,8 +160,6 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
     const nextErrors = {
       orgName: !orgName.trim(),
       contactName: !contactName.trim(),
-      contactInfo: !contactInfo.trim(),
-      eventDate: !eventDate.trim(),
     };
     setErrors(nextErrors);
 
@@ -226,7 +220,7 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
               索取團體訂購報價
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-              請填寫機構及活動資料，預計數量如尚未確定可選擇「未確定」，我們將按您的需要回覆報價單。
+              核對好貨單即可直接按綠色「WhatsApp 傳送貨單給店主」按鈕查詢，唔洗填寫活動日期或電郵。
             </p>
           </div>
         </div>
@@ -450,16 +444,31 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={addEmptyItem}
-                  className="self-start inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded border border-light-outline text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm"
-                >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                    add
-                  </span>
-                  <span>手動新增一項產品</span>
-                </button>
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={addEmptyItem}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded border border-light-outline text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm"
+                  >
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      add
+                    </span>
+                    <span>手動新增一項產品</span>
+                  </button>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-label-lg transition-colors whitespace-nowrap"
+                  >
+                    <WhatsAppLogo className="w-5 h-5 shrink-0" />
+                    <span>直接 WhatsApp 傳送貨單給店主</span>
+                  </a>
+                </div>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  唔洗填日期或電郵，直接按綠色掣即可傳送以上貨單俾店主（6536 1497）。如需要正式報價單，可繼續填寫以下資料：
+                </p>
               </div>
 
               {/* Organization & Contact Fields */}
@@ -518,53 +527,27 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
 
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    聯絡電話或電郵 <span className="text-light-primary">*</span>
+                    聯絡電話或電郵 <span className="font-body text-body-md text-light-on-surface-variant">（選填）</span>
                   </span>
                   <input
                     type="text"
-                    required
                     value={contactInfo}
-                    onChange={(e) => {
-                      setContactInfo(e.target.value);
-                      if (errors.contactInfo && e.target.value.trim()) {
-                        setErrors((prev) => ({ ...prev, contactInfo: false }));
-                      }
-                    }}
-                    placeholder="例如：9XXX XXXX 或 order@school.edu.hk"
-                    className={`w-full min-h-[44px] px-3.5 py-2.5 rounded border bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary ${
-                      errors.contactInfo ? 'border-light-error' : 'border-light-outline'
-                    }`}
+                    onChange={(e) => setContactInfo(e.target.value)}
+                    placeholder="例如：9XXX XXXX 或 order@school.edu.hk（可留空）"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
-                  {errors.contactInfo && (
-                    <span className="font-body text-body-md text-light-error">
-                      請填寫有效的電話或電郵地址
-                    </span>
-                  )}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    活動日期 <span className="text-light-primary">*</span>
+                    活動日期 <span className="font-body text-body-md text-light-on-surface-variant">（選填）</span>
                   </span>
                   <input
                     type="date"
-                    required
                     value={eventDate}
-                    onChange={(e) => {
-                      setEventDate(e.target.value);
-                      if (errors.eventDate && e.target.value.trim()) {
-                        setErrors((prev) => ({ ...prev, eventDate: false }));
-                      }
-                    }}
-                    className={`w-full min-h-[44px] px-3.5 py-2.5 rounded border bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary ${
-                      errors.eventDate ? 'border-light-error' : 'border-light-outline'
-                    }`}
+                    onChange={(e) => setEventDate(e.target.value)}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
-                  {errors.eventDate && (
-                    <span className="font-body text-body-md text-light-error">
-                      請選擇預計活動日期
-                    </span>
-                  )}
                 </label>
               </div>
 
@@ -614,16 +597,14 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors whitespace-nowrap"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-label-lg transition-colors whitespace-nowrap"
                 >
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                    chat
-                  </span>
-                  <span>一鍵 WhatsApp 傳送查詢</span>
+                  <WhatsAppLogo className="w-5 h-5 shrink-0" />
+                  <span>一鍵 WhatsApp 傳送貨單給店主</span>
                 </a>
                 <button
                   type="submit"
-                  className="min-h-[48px] px-8 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors whitespace-nowrap"
+                  className="min-h-[48px] px-6 py-3 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors whitespace-nowrap"
                 >
                   送出報價查詢（原型示範）
                 </button>
@@ -663,11 +644,11 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                 </div>
                 <div>
                   <strong>聯絡方式：</strong>
-                  {contactInfo.trim()}
+                  {contactInfo.trim() || '未填寫'}
                 </div>
                 <div>
                   <strong>活動日期：</strong>
-                  {eventDate}
+                  {eventDate || '未填寫'}
                 </div>
                 <div>
                   <strong>取貨／送貨偏好：</strong>
@@ -692,11 +673,9 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-label-lg transition-colors whitespace-nowrap"
                 >
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                    chat
-                  </span>
+                  <WhatsAppLogo className="w-5 h-5 shrink-0" />
                   <span>一鍵 WhatsApp 傳送此清單</span>
                 </a>
                 <button

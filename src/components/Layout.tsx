@@ -1,5 +1,6 @@
-import { ReactNode, useState } from 'react';
+import { ReactNode, useMemo, useState } from 'react';
 import { BRAND_LOGO_URL, UseCase } from '../data/products';
+import { buildCatalogWhatsAppUrl, QuoteItem } from '../utils/quote';
 import { ResilientImage } from './ResilientImage';
 import { FacebookLogo, InstagramLogo, WhatsAppLogo } from './SocialIcons';
 
@@ -7,12 +8,30 @@ export type PageRoute = 'home' | 'catalog' | 'group-order';
 
 interface LayoutProps {
   currentRoute: PageRoute;
+  quoteList?: QuoteItem[];
   onNavigate: (route: PageRoute, options?: { useCase?: UseCase | null; hash?: string }) => void;
   children: ReactNode;
 }
 
-export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
+export function Layout({ currentRoute, quoteList = [], onNavigate, children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const quoteSummary = useMemo(() => {
+    let total = 0;
+    let hasUnpriced = false;
+    quoteList.forEach((item) => {
+      if (item.subtotal && item.subtotal > 0) {
+        total += item.subtotal;
+      } else {
+        hasUnpriced = true;
+      }
+    });
+    return { count: quoteList.length, total, hasUnpriced };
+  }, [quoteList]);
+
+  const showStickyOrderBar = quoteSummary.count > 0 && currentRoute !== 'group-order';
+  const floatingWaHref =
+    quoteSummary.count > 0 ? buildCatalogWhatsAppUrl(quoteList) : 'https://wa.me/85265361497';
 
   const handleNavClick = (
     e: React.MouseEvent,
@@ -174,7 +193,11 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
       <main className="flex-1">{children}</main>
 
       {/* Shared Footer */}
-      <footer className="bg-light-inverse-surface text-light-inverse-on-surface pt-12 pb-20">
+      <footer
+        className={`bg-light-inverse-surface text-light-inverse-on-surface pt-12 ${
+          showStickyOrderBar ? 'pb-32 md:pb-24' : 'pb-20'
+        }`}
+      >
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -274,19 +297,61 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
         </div>
       </footer>
 
-      {/* Floating Bottom-Left WhatsApp Button (Mobile & Desktop) */}
-      <a
-        href="https://wa.me/85265361497"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="立即 WhatsApp 6536 1497"
-        className="fixed bottom-3 left-3 md:bottom-5 md:left-5 z-40 inline-flex items-center gap-1.5 h-9 md:h-10 px-3 md:px-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg border border-white/25 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap"
-      >
-        <WhatsAppLogo className="w-4 h-4 shrink-0" />
-        <span className="font-label text-[12px] md:text-[13px] font-medium leading-none tabular-nums">
-          WhatsApp 6536 1497
-        </span>
-      </a>
+      {/* Sticky Bottom WhatsApp Order Bar (when items are in quote list) */}
+      {showStickyOrderBar ? (
+        <div
+          role="region"
+          aria-label="已選貨單 WhatsApp 傳送列"
+          className="fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t-2 border-[#16A34A] shadow-[0_-4px_20px_rgba(0,0,0,0.12)]"
+        >
+          <div className="max-w-[1200px] mx-auto px-3.5 sm:px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-[12px] font-semibold tabular-nums shrink-0">
+                  {quoteSummary.count}
+                </span>
+                <span className="font-title text-[14px] md:text-title-md text-light-on-surface truncate tabular-nums">
+                  {quoteSummary.total > 0
+                    ? `HK$${quoteSummary.total.toFixed(2)}${quoteSummary.hasUnpriced ? '＋' : ''}`
+                    : `已選 ${quoteSummary.count} 款貨品`}
+                </span>
+              </div>
+              <a
+                href="/group-order"
+                onClick={(e) => handleNavClick(e, 'group-order')}
+                className="font-label text-[12px] text-light-primary hover:underline truncate"
+              >
+                查看／修改貨單（唔洗填日期或電郵）→
+              </a>
+            </div>
+
+            <a
+              href={floatingWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 md:px-6 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-[13px] md:text-label-lg whitespace-nowrap shrink-0 transition-colors"
+            >
+              <WhatsAppLogo className="w-4 h-4 md:w-5 md:h-5 shrink-0" />
+              <span className="hidden sm:inline">立即 WhatsApp 傳送貨單給店主</span>
+              <span className="sm:hidden">WhatsApp 傳送貨單</span>
+            </a>
+          </div>
+        </div>
+      ) : (
+        /* Floating Bottom-Left WhatsApp Button (Mobile & Desktop) */
+        <a
+          href={floatingWaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="立即 WhatsApp 6536 1497"
+          className="fixed bottom-3 left-3 md:bottom-5 md:left-5 z-40 inline-flex items-center gap-1.5 h-9 md:h-10 px-3 md:px-3.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg border border-white/25 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap"
+        >
+          <WhatsAppLogo className="w-4 h-4 shrink-0" />
+          <span className="font-label text-[12px] md:text-[13px] font-medium leading-none tabular-nums">
+            WhatsApp 6536 1497
+          </span>
+        </a>
+      )}
     </div>
   );
 }

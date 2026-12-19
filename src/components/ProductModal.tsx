@@ -95,14 +95,16 @@ export function ProductModal({
                   請向我們查詢（待商戶確認）
                 </span>
               </div>
-              <div className="flex justify-between gap-4 border-b border-light-outline-variant pb-2">
-                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
-                  成分及致敏原
-                </span>
-                <span className="font-body text-body-md text-light-on-surface text-right">
-                  {content.allergen || '資料由商戶確認後填寫'}
-                </span>
-              </div>
+              {content.allergen && (
+                <div className="flex justify-between gap-4 border-b border-light-outline-variant pb-2">
+                  <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                    成分提示
+                  </span>
+                  <span className="font-body text-body-md text-light-on-surface text-right">
+                    {content.allergen}
+                  </span>
+                </div>
+              )}
               <div className="flex justify-between gap-4">
                 <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
                   食用期限及儲存方式
@@ -120,14 +122,14 @@ export function ProductModal({
                 </span>
                 <span className="font-body text-body-md text-right">請向我們查詢</span>
               </div>
-              <div className="flex justify-between gap-4">
-                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
-                  成分及致敏原
-                </span>
-                <span className="font-body text-body-md text-right">
-                  {content.allergen || '資料由商戶確認後提供'}
-                </span>
-              </div>
+              {content.allergen && (
+                <div className="flex justify-between gap-4">
+                  <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                    成分提示
+                  </span>
+                  <span className="font-body text-body-md text-right">{content.allergen}</span>
+                </div>
+              )}
               <div className="flex justify-between gap-4">
                 <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
                   食用期限及儲存

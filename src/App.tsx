@@ -101,7 +101,7 @@ export default function App() {
   const inquiryItems = savedQuoteList === null ? DEFAULT_INQUIRY_ITEMS : savedQuoteList;
 
   return (
-    <Layout currentRoute={route} onNavigate={handleNavigate}>
+    <Layout currentRoute={route} quoteList={quoteList} onNavigate={handleNavigate}>
       {route === 'home' && <HomePage onNavigate={handleNavigate} />}
       {route === 'catalog' && (
         <CatalogPage
