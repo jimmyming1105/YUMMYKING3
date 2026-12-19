@@ -7,7 +7,6 @@ import {
   buildInquiryWhatsAppUrl,
   formatPounds,
   getItemCalc,
-  getItemDisplayQty,
   QuoteItem,
   resolvePricing,
 } from '../utils/quote';
@@ -26,18 +25,7 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
   const [delivery, setDelivery] = useState(DELIVERY_OPTIONS[0].value);
   const [remarks, setRemarks] = useState('');
 
-  const [errors, setErrors] = useState<{
-    orgName: boolean;
-    contactName: boolean;
-  }>({
-    orgName: false,
-    contactName: false,
-  });
-
-  const [hasBannerError, setHasBannerError] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  const errorBannerRef = useRef<HTMLDivElement>(null);
+  const waLinkRef = useRef<HTMLAnchorElement>(null);
 
   const totals = useMemo(() => {
     let totalPrice = 0;
@@ -179,21 +167,7 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors = {
-      orgName: !orgName.trim(),
-      contactName: !contactName.trim(),
-    };
-    setErrors(nextErrors);
-
-    const hasError = Object.values(nextErrors).some(Boolean);
-    setHasBannerError(hasError);
-    if (hasError) {
-      window.setTimeout(() => {
-        errorBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 20);
-      return;
-    }
-    setSubmitted(true);
+    waLinkRef.current?.click();
   };
 
   const whatsappUrl = buildInquiryWhatsAppUrl({
@@ -205,9 +179,6 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
     remarks,
     items,
   });
-
-  const itemSummaryText =
-    items.map((i) => `${i.name}（${getItemDisplayQty(i)}）`).join('；') || '未指定';
 
   const shippingNote =
     totals.totalPrice >= 500
@@ -252,35 +223,12 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
       <section className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Form Column */}
         <div className="lg:col-span-8">
-          {!submitted ? (
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-6 shadow-sm"
-            >
-              {/* Validation Error Banner */}
-              {hasBannerError && (
-                <div
-                  ref={errorBannerRef}
-                  className="bg-light-error-container text-light-on-error-container rounded-md p-4 flex items-start gap-3"
-                  role="alert"
-                >
-                  <span
-                    className="material-symbols-outlined text-[22px] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  >
-                    error
-                  </span>
-                  <div className="flex flex-col gap-1">
-                    <span className="font-title text-title-md">請填寫所有必填欄位</span>
-                    <span className="font-body text-body-md">
-                      標有 * 的欄位為必填項目，請檢查以下紅色提示欄。
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* Selected Products Editable List */}
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-6 shadow-sm"
+          >
+            {/* Selected Products Editable List */}
               <div className="flex flex-col gap-3 pb-6 border-b border-light-outline-variant">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-headline text-headline-md text-light-on-surface">
@@ -526,54 +474,28 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    機構／學校名稱 <span className="text-light-primary">*</span>
+                    機構／學校名稱 <span className="font-body text-body-md text-light-on-surface-variant">（選填）</span>
                   </span>
                   <input
                     type="text"
-                    required
                     value={orgName}
-                    onChange={(e) => {
-                      setOrgName(e.target.value);
-                      if (errors.orgName && e.target.value.trim()) {
-                        setErrors((prev) => ({ ...prev, orgName: false }));
-                      }
-                    }}
+                    onChange={(e) => setOrgName(e.target.value)}
                     placeholder="例如：XX 幼稚園 / 家長教師會 / 社區中心"
-                    className={`w-full min-h-[44px] px-3.5 py-2.5 rounded border bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary ${
-                      errors.orgName ? 'border-light-error' : 'border-light-outline'
-                    }`}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
-                  {errors.orgName && (
-                    <span className="font-body text-body-md text-light-error">
-                      請填寫機構或學校名稱
-                    </span>
-                  )}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    聯絡人姓名 <span className="text-light-primary">*</span>
+                    聯絡人姓名 <span className="font-body text-body-md text-light-on-surface-variant">（選填）</span>
                   </span>
                   <input
                     type="text"
-                    required
                     value={contactName}
-                    onChange={(e) => {
-                      setContactName(e.target.value);
-                      if (errors.contactName && e.target.value.trim()) {
-                        setErrors((prev) => ({ ...prev, contactName: false }));
-                      }
-                    }}
+                    onChange={(e) => setContactName(e.target.value)}
                     placeholder="例如：陳老師 / 李姑娘"
-                    className={`w-full min-h-[44px] px-3.5 py-2.5 rounded border bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary ${
-                      errors.contactName ? 'border-light-error' : 'border-light-outline'
-                    }`}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
-                  {errors.contactName && (
-                    <span className="font-body text-body-md text-light-error">
-                      請填寫聯絡人姓名
-                    </span>
-                  )}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
@@ -643,102 +565,19 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                 />
               </label>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
                 <a
+                  ref={waLinkRef}
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-label-lg transition-colors whitespace-nowrap"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3 rounded bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-label-lg transition-colors whitespace-nowrap"
                 >
                   <WhatsAppLogo className="w-5 h-5 shrink-0" />
                   <span>WhatsApp 65361497</span>
                 </a>
-                <button
-                  type="submit"
-                  className="min-h-[48px] px-6 py-3 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors whitespace-nowrap"
-                >
-                  送出報價查詢（原型示範）
-                </button>
               </div>
-            </form>
-          ) : (
-            /* Prototype Submission Result Screen */
-            <div className="bg-light-surface-container-lowest border border-gold-accent rounded-lg p-6 md:p-8 flex flex-col gap-5 shadow-sm">
-              <div className="flex items-start gap-3">
-                <span
-                  className="material-symbols-outlined text-[32px] text-light-primary shrink-0"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-                <div className="flex flex-col gap-1">
-                  <span className="self-start px-2.5 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    原型示範結果畫面
-                  </span>
-                  <h2 className="font-headline text-headline-md text-light-on-surface">
-                    已模擬送出團體訂購報價查詢
-                  </h2>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
-                    請注意：此網站目前為設計原型示範，尚未接駁實際電郵或後台收件功能；如需即時聯絡商戶，可直接按下方按鈕一鍵 WhatsApp 傳送。
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-light-surface-container-low rounded-md p-5 flex flex-col gap-2.5 font-body text-body-md text-light-on-surface">
-                <div>
-                  <strong>機構／學校名稱：</strong>
-                  {orgName.trim()}
-                </div>
-                <div>
-                  <strong>聯絡人：</strong>
-                  {contactName.trim()}
-                </div>
-                <div>
-                  <strong>聯絡方式：</strong>
-                  {contactInfo.trim() || '未填寫'}
-                </div>
-                <div>
-                  <strong>活動日期：</strong>
-                  {eventDate || '未填寫'}
-                </div>
-                <div>
-                  <strong>取貨／送貨偏好：</strong>
-                  {delivery}
-                </div>
-                <div>
-                  <strong>查詢產品及數量：</strong>
-                  {itemSummaryText}
-                </div>
-                <div className="tabular-nums">
-                  <strong>預計總數價錢：</strong>
-                  {totals.totalPrice > 0 ? `HK$${totals.totalPrice.toFixed(2)}` : '待商戶報價'}
-                </div>
-                <div>
-                  <strong>備註：</strong>
-                  {remarks.trim() || '無'}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-label-lg transition-colors whitespace-nowrap"
-                >
-                  <WhatsAppLogo className="w-5 h-5 shrink-0" />
-                  <span>一鍵 WhatsApp 傳送此清單</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="min-h-[44px] px-6 py-2.5 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors whitespace-nowrap"
-                >
-                  返回修改查詢資料
-                </button>
-              </div>
-            </div>
-          )}
+          </form>
         </div>
 
         {/* Direct Contact Column */}
