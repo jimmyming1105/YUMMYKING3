@@ -109,6 +109,28 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
     onUpdateItems(next);
   };
 
+  const updateItemLbs = (idx: number, val: string) => {
+    const n = parseFloat(val);
+    const next = [...items];
+    const current = {
+      ...next[idx],
+      lbs: Number.isFinite(n) && n > 0 ? n : 0,
+      undetermined: false,
+    };
+    const calc = getItemCalc(current);
+    if (calc && calc.lbs > 0) {
+      current.lbs = calc.lbs;
+      current.subtotal = calc.subtotal;
+      current.qty = `${formatPounds(calc.lbs)}（HK$${calc.subtotal.toFixed(2)}）`;
+    } else {
+      current.lbs = 0;
+      current.subtotal = 0;
+      current.qty = '';
+    }
+    next[idx] = current;
+    onUpdateItems(next);
+  };
+
   const updateItemQty = (idx: number, val: string) => {
     const next = [...items];
     next[idx] = { ...next[idx], qty: val };
@@ -286,6 +308,7 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                       const pricing = resolvePricing(item);
                       const calc = getItemCalc(item);
                       const isBagPriced = Boolean(pricing?.pricePerBag);
+                      const isLbsOnly = Boolean(pricing?.lbsPricingOnly && pricing?.pricePerLb);
                       const isLbPriced = Boolean(pricing?.pricePerLb && pricing?.piecesPerLb);
                       const piecesVal =
                         item.pieces != null
@@ -293,6 +316,8 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                           : isLbPriced && !item.undetermined
                             ? String(parseInt(String(item.qty || ''), 10) || '')
                             : '';
+                      const lbsVal =
+                        item.lbs && item.lbs > 0 && !item.undetermined ? String(item.lbs) : '';
                       const bagsVal =
                         item.bags != null
                           ? String(item.bags)
@@ -305,10 +330,14 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                         badgeText = '未確定數量';
                       } else if (calc && calc.bags) {
                         badgeText = `${calc.bags} 袋・HK$${calc.subtotal.toFixed(2)}`;
+                      } else if (calc && isLbsOnly) {
+                        badgeText = `${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}`;
                       } else if (calc) {
                         badgeText = `需 ${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}`;
                       } else if (isBagPriced) {
                         badgeText = '請輸入袋數';
+                      } else if (isLbsOnly) {
+                        badgeText = '請輸入磅數（最低半磅）';
                       } else if (isLbPriced) {
                         badgeText = '請輸入粒數（最低半磅）';
                       }
@@ -329,6 +358,11 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                             {isLbPriced && pricing && (
                               <span className="block mt-1 font-label text-label-sm text-light-on-surface-variant tabular-nums">
                                 ${pricing.pricePerLb}/磅（1磅約{pricing.piecesPerLb}粒）
+                              </span>
+                            )}
+                            {isLbsOnly && pricing && (
+                              <span className="block mt-1 font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                                ${pricing.pricePerLb}/磅（1磅約46–80粒不等）
                               </span>
                             )}
                             {isBagPriced && pricing && (
@@ -354,6 +388,23 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                                 />
                                 <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
                                   粒
+                                </span>
+                              </div>
+                            ) : isLbsOnly ? (
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="number"
+                                  min={0.5}
+                                  step={0.5}
+                                  value={item.undetermined ? '' : lbsVal}
+                                  disabled={item.undetermined}
+                                  placeholder={item.undetermined ? '未確定' : '輸入磅數'}
+                                  onChange={(e) => updateItemLbs(idx, e.target.value)}
+                                  aria-label="預計磅數"
+                                  className="w-full min-h-[40px] px-3 py-1.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md disabled:bg-light-surface-container-high tabular-nums"
+                                />
+                                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                                  磅
                                 </span>
                               </div>
                             ) : isBagPriced ? (

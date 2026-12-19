@@ -6,6 +6,7 @@ export interface QuoteItem {
   pieces?: number | null;
   bags?: number | null;
   piecesPerLb?: number | null;
+  lbsPricingOnly?: boolean;
   pricePerLb?: number | null;
   pricePerBag?: number | null;
   lbs: number;
@@ -18,12 +19,14 @@ export interface PricingRule {
   name?: string;
   pricePerLb?: number;
   piecesPerLb?: number;
+  lbsPricingOnly?: boolean;
   pricePerBag?: number;
 }
 
 export const PRICING_MAP: Record<string, PricingRule> = {
   'yau-gok-single': { name: '獨立包裝角仔（花生芝麻）', pricePerLb: 46, piecesPerLb: 33 },
   'siu-hau-jou-single': { name: '獨立包裝笑口棗', pricePerLb: 46, piecesPerLb: 42 },
+  'mix-candy-46': { name: '糖果任揀（散裝獨立包裝糖果）', pricePerLb: 46, lbsPricingOnly: true },
   'gold-coin-medium': { name: '中金幣（賀年金幣朱古力）', pricePerLb: 68, piecesPerLb: 108 },
   'gold-coin-large': { name: '大金幣（賀年金幣朱古力）', pricePerLb: 68, piecesPerLb: 60 },
   'gold-ingot': { name: '金元寶（賀年朱古力）', pricePerLb: 68, piecesPerLb: 67 },
@@ -79,6 +82,16 @@ export function calcOrderFromBags(
   return { bags: qty, subtotal: qty * pricePerBag };
 }
 
+export function calcOrderFromLbs(
+  lbsInput: number | string,
+  pricePerLb: number | null | undefined
+): { lbs: number; subtotal: number } | null {
+  const n = Number(lbsInput);
+  if (!Number.isFinite(n) || n <= 0 || !pricePerLb) return null;
+  const lbs = Math.max(0.5, Math.ceil(n * 2) / 2);
+  return { lbs, subtotal: lbs * pricePerLb };
+}
+
 export function formatPounds(lbs: number): string {
   if (lbs === 0.5) return '半磅';
   if (lbs % 1 === 0) return `${lbs} 磅`;
@@ -90,12 +103,16 @@ export function resolvePricing(item: Partial<QuoteItem>): PricingRule | null {
   if (item.piecesPerLb && item.pricePerLb) {
     return { piecesPerLb: item.piecesPerLb, pricePerLb: item.pricePerLb };
   }
+  if (item.lbsPricingOnly && item.pricePerLb) {
+    return { pricePerLb: item.pricePerLb, lbsPricingOnly: true };
+  }
   if (item.pricePerBag) {
     return { pricePerBag: item.pricePerBag };
   }
   const name = item.name || '';
   if (name.includes('角仔')) return PRICING_MAP['yau-gok-single'];
   if (name.includes('笑口棗')) return PRICING_MAP['siu-hau-jou-single'];
+  if (name.includes('糖果任揀') || name.includes('散裝糖果')) return PRICING_MAP['mix-candy-46'];
   if (name.includes('中金幣')) return PRICING_MAP['gold-coin-medium'];
   if (name.includes('大金幣')) return PRICING_MAP['gold-coin-large'];
   if (name.includes('元寶')) return PRICING_MAP['gold-ingot'];
@@ -116,6 +133,11 @@ export function getItemCalc(
     const rounded = Math.round(bags);
     return { bags: rounded, lbs: 0, subtotal: rounded * pricing.pricePerBag };
   }
+  if (pricing.lbsPricingOnly && pricing.pricePerLb) {
+    const rawLbs =
+      item.lbs && item.lbs > 0 ? item.lbs : parseFloat(String(item.qty || ''));
+    return calcOrderFromLbs(rawLbs, pricing.pricePerLb);
+  }
   const rawPieces =
     item.pieces != null ? item.pieces : parseInt(String(item.qty || ''), 10);
   if (!pricing.piecesPerLb || !pricing.pricePerLb) return null;
@@ -131,6 +153,9 @@ export function getItemDisplayQty(item: QuoteItem): string {
   if (calc && calc.pieces) {
     return `${calc.pieces} 粒（需 ${formatPounds(calc.lbs)}・HK$${calc.subtotal.toFixed(2)}）`;
   }
+  if (calc && calc.lbs > 0) {
+    return `${formatPounds(calc.lbs)}（HK$${calc.subtotal.toFixed(2)}）`;
+  }
   return item.qty || '未確定';
 }
 
@@ -138,6 +163,9 @@ export function buildQuoteEntryFromProduct(p: Product, rawVal: string): QuoteIte
   const trimmed = rawVal.trim();
   const calcPieces = p.piecesPerLb
     ? calcOrderFromPieces(trimmed, p.piecesPerLb, p.pricePerLb)
+    : null;
+  const calcLbs = p.lbsPricingOnly
+    ? calcOrderFromLbs(trimmed, p.pricePerLb)
     : null;
   const calcBags = p.pricePerBag
     ? calcOrderFromBags(trimmed, p.pricePerBag)
@@ -154,6 +182,21 @@ export function buildQuoteEntryFromProduct(p: Product, rawVal: string): QuoteIte
       lbs: calcPieces.lbs,
       subtotal: calcPieces.subtotal,
       qty: `${calcPieces.pieces} 粒（需 ${lbsText}・HK$${calcPieces.subtotal.toFixed(2)}）`,
+      undetermined: false,
+    };
+  }
+  if (calcLbs) {
+    const lbsText = formatPounds(calcLbs.lbs);
+    return {
+      id: p.id,
+      name: p.name,
+      pieces: null,
+      piecesPerLb: null,
+      lbsPricingOnly: true,
+      pricePerLb: p.pricePerLb,
+      lbs: calcLbs.lbs,
+      subtotal: calcLbs.subtotal,
+      qty: `${lbsText}（HK$${calcLbs.subtotal.toFixed(2)}）`,
       undetermined: false,
     };
   }

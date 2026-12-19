@@ -8,6 +8,7 @@ import {
   buildCatalogWhatsAppUrl,
   buildQuoteEntryFromProduct,
   calcOrderFromBags,
+  calcOrderFromLbs,
   calcOrderFromPieces,
   formatPounds,
   QuoteItem,
@@ -129,6 +130,7 @@ export function CatalogPage({
         pack: selectedProduct.packLabel,
         img: selectedProduct.img,
         imgClass: selectedProduct.imgClass,
+        gallery: selectedProduct.gallery,
         desc: selectedProduct.desc,
         spec: `${selectedProduct.spec}｜${selectedProduct.pieceCount}`,
         allergen: selectedProduct.allergen,
@@ -271,23 +273,31 @@ export function CatalogPage({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {filteredProducts.map((p) => {
-              const isNumberInput = Boolean(p.piecesPerLb || p.pricePerBag);
+              const isNumberInput = Boolean(p.piecesPerLb || p.pricePerBag || p.lbsPricingOnly);
+              const isLbsInput = Boolean(p.lbsPricingOnly);
               const qtyLabel = p.piecesPerLb
                 ? '預計粒數'
-                : p.pricePerBag
-                  ? '預計袋數'
-                  : '預計數量';
+                : p.lbsPricingOnly
+                  ? '預計磅數'
+                  : p.pricePerBag
+                    ? '預計袋數'
+                    : '預計數量';
               const qtyPlaceholder = p.piecesPerLb
                 ? `例如：${p.piecesPerLb} 粒（最低半磅）`
-                : p.pricePerBag
-                  ? '例如：10 袋（$12／袋）'
-                  : p.category === 'giftbag'
-                    ? '例如：50 份 或 未確定'
-                    : '例如：2 磅 或 50 粒';
+                : p.lbsPricingOnly
+                  ? '例如：1 或 0.5（$46／磅）'
+                  : p.pricePerBag
+                    ? '例如：10 袋（$12／袋）'
+                    : p.category === 'giftbag'
+                      ? '例如：50 份 或 未確定'
+                      : '例如：2 磅 或 50 粒';
 
               const rawVal = qtyInputs[p.id] ?? '';
               const calcPieces = p.piecesPerLb
                 ? calcOrderFromPieces(rawVal.trim(), p.piecesPerLb, p.pricePerLb)
+                : null;
+              const calcLbs = p.lbsPricingOnly
+                ? calcOrderFromLbs(rawVal.trim(), p.pricePerLb)
                 : null;
               const calcBags = p.pricePerBag
                 ? calcOrderFromBags(rawVal.trim(), p.pricePerBag)
@@ -304,6 +314,13 @@ export function CatalogPage({
                   hasCalculated = true;
                 } else {
                   estimateText = '輸入粒數自動換算磅數（最低半磅）及金額';
+                }
+              } else if (p.lbsPricingOnly) {
+                if (calcLbs) {
+                  estimateText = `需訂購：${formatPounds(calcLbs.lbs)}（HK$${calcLbs.subtotal.toFixed(2)}・約 ${Math.round(calcLbs.lbs * 46)}–${Math.round(calcLbs.lbs * 80)} 粒）`;
+                  hasCalculated = true;
+                } else {
+                  estimateText = '輸入磅數自動計算金額（最低半磅 $23／1磅 $46）';
                 }
               } else if (p.pricePerBag) {
                 if (calcBags) {
@@ -331,6 +348,18 @@ export function CatalogPage({
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm">
                         示意圖
                       </span>
+                    )}
+                    {p.gallery && p.gallery.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(p)}
+                        className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded bg-light-inverse-surface/85 text-light-inverse-on-surface font-label text-[12px] flex items-center gap-1 hover:bg-light-inverse-surface"
+                      >
+                        <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                          photo_library
+                        </span>
+                        <span>{p.gallery.length} 張實拍圖</span>
+                      </button>
                     )}
                   </div>
 
@@ -362,8 +391,8 @@ export function CatalogPage({
                         <input
                           id={`qty-${p.id}`}
                           type={isNumberInput ? 'number' : 'text'}
-                          min={isNumberInput ? 1 : undefined}
-                          step={isNumberInput ? 1 : undefined}
+                          min={isNumberInput ? (isLbsInput ? 0.5 : 1) : undefined}
+                          step={isNumberInput ? (isLbsInput ? 0.5 : 1) : undefined}
                           value={rawVal}
                           onChange={(e) =>
                             setQtyInputs((prev) => ({ ...prev, [p.id]: e.target.value }))

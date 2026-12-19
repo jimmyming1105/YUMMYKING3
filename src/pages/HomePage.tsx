@@ -28,6 +28,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       title: item.title,
       pack: item.pack,
       img: item.img,
+      gallery: item.gallery,
       desc: item.desc,
       allergen: item.allergen,
     });
@@ -462,6 +463,72 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </button>
               </div>
             </article>
+          </div>
+
+          {/* Highlighted Pick-and-Mix Candy Showcase (HK$46/lb) */}
+          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-5 relative bg-light-surface-container">
+              <ResilientImage
+                src="/assets/aistudio/real_candy_wall.jpg"
+                alt="門市散裝糖果牆實拍（糖果任揀 $46／磅）"
+                className="w-full h-full min-h-[240px] aspect-[4/3] lg:aspect-auto object-cover"
+              />
+            </div>
+            <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
+              <div className="flex flex-col gap-2">
+                <span className="self-start px-3 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  HK$46.00／磅（半磅 $23）｜約 46–80 粒不等
+                </span>
+                <h3 className="font-headline text-title-lg text-light-on-surface">
+                  糖果任揀（散裝獨立包裝糖果）
+                </h3>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  門市多款獨立包裝糖果自由配搭，包括 Lot 100 果汁軟糖、漢堡包軟糖、小貝京梅糖、檸檬片糖、ばりばり條裝汽水餅糖及賀年糖果等。
+                </p>
+                <div className="grid grid-cols-5 gap-2 pt-2">
+                  {[
+                    { src: '/assets/aistudio/real_candy_lot100.jpg', alt: 'Lot 100 一百分果汁軟糖' },
+                    { src: '/assets/aistudio/real_candy_burger.jpg', alt: '漢堡包軟糖' },
+                    { src: '/assets/aistudio/real_candy_plum.jpg', alt: '小貝京梅糖' },
+                    { src: '/assets/aistudio/real_candy_citrus.jpg', alt: '檸檬片糖' },
+                    { src: '/assets/aistudio/real_candy_baribari.jpg', alt: 'ばりばり汽水餅糖' },
+                  ].map((thumb) => (
+                    <button
+                      key={thumb.src}
+                      type="button"
+                      onClick={() => openPopularModal('mix-candy')}
+                      className="aspect-square rounded overflow-hidden border border-light-outline-variant hover:border-light-primary transition-colors"
+                      aria-label={`查看 ${thumb.alt}`}
+                    >
+                      <ResilientImage
+                        src={thumb.src}
+                        alt={thumb.alt}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => openPopularModal('mix-candy')}
+                  className="min-h-[44px] px-5 py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors"
+                >
+                  瀏覽 6 張實拍圖
+                </button>
+                <a
+                  href="/products"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('catalog', { useCase: null });
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors"
+                >
+                  前往加入貨單
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Piece-Count & Price Reference Box */}

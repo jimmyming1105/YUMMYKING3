@@ -1,6 +1,11 @@
 export type ProductCategory = 'all' | 'pastry' | 'candy' | 'giftbag';
 export type UseCase = 'school' | 'community' | 'giftbag';
 
+export interface GalleryImage {
+  src: string;
+  caption: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -9,9 +14,11 @@ export interface Product {
   isSample: boolean;
   pricePerLb: number | null;
   piecesPerLb: number | null;
+  lbsPricingOnly?: boolean;
   pricePerBag?: number;
   img: string;
   imgClass?: string;
+  gallery?: GalleryImage[];
   packLabel: string;
   pieceCount: string;
   spec: string;
@@ -141,6 +148,30 @@ export const PRODUCTS: Product[] = [
     uses: ['school', 'community'],
   },
   {
+    id: 'mix-candy-46',
+    name: '糖果任揀（散裝獨立包裝糖果）',
+    category: 'candy',
+    individual: true,
+    isSample: false,
+    pricePerLb: 46,
+    piecesPerLb: null,
+    lbsPricingOnly: true,
+    img: '/assets/aistudio/real_candy_wall.jpg',
+    gallery: [
+      { src: '/assets/aistudio/real_candy_wall.jpg', caption: '門市散裝糖果牆實拍（$46／磅・$23／半磅）' },
+      { src: '/assets/aistudio/real_candy_lot100.jpg', caption: 'Lot 100 一百分果汁軟糖（多款果味）' },
+      { src: '/assets/aistudio/real_candy_burger.jpg', caption: '漢堡包軟糖（獨立包裝）' },
+      { src: '/assets/aistudio/real_candy_plum.jpg', caption: '小貝京梅糖（獨立包裝）' },
+      { src: '/assets/aistudio/real_candy_citrus.jpg', caption: '檸檬片糖（彩色包裝）' },
+      { src: '/assets/aistudio/real_candy_baribari.jpg', caption: 'ばりばり條裝汽水餅糖（獨立包裝）' },
+    ],
+    packLabel: 'HK$46.00／磅｜多款糖果任揀',
+    pieceCount: '1 磅約 46–80 粒不等（視乎款式）',
+    spec: 'HK$46.00／磅（半磅 HK$23）｜獨立包裝散裝糖果任揀',
+    desc: '多款獨立包裝糖果自由任揀，包括 Lot 100 果汁軟糖、漢堡包軟糖、小貝京梅糖、檸檬片糖、ばりばり汽水餅糖及各款賀年糖果等。點擊「查看詳情」可瀏覽更多實拍糖果款式！',
+    uses: ['school', 'community', 'giftbag'],
+  },
+  {
     id: 'golden-eagle-bag',
     name: '金鷹朱古力（袋裝金幣）',
     category: 'candy',
@@ -150,9 +181,13 @@ export const PRODUCTS: Product[] = [
     piecesPerLb: null,
     pricePerBag: 12,
     img: '/assets/aistudio/real_golden_eagle_bag.jpg',
+    gallery: [
+      { src: '/assets/aistudio/real_golden_eagle_bag.jpg', caption: '袋裝金鷹金幣朱古力' },
+      { src: '/assets/aistudio/real_golden_eagle_detail.jpg', caption: '實物包裝及營養標籤（淨重 64.8g）' },
+    ],
     packLabel: 'HK$12.00／袋｜網袋獨立金幣',
-    pieceCount: '每袋獨立網袋裝（HK$12／袋）',
-    spec: 'HK$12.00／袋・適合幼稚園、小學及社區活動派發',
+    pieceCount: '每袋獨立網袋裝（淨重約 64.8g・HK$12／袋）',
+    spec: 'HK$12.00／袋・淨重 64.8g・適合幼稚園、小學及社區活動派發',
     desc: '金鷹袋裝金幣朱古力，每袋 HK$12，網袋包裝方便派發或放入賀年禮物包。',
     uses: ['school', 'community', 'giftbag'],
   },
@@ -178,6 +213,7 @@ export interface HomeModalEntry {
   title: string;
   pack: string;
   img: string;
+  gallery?: GalleryImage[];
   desc: string;
   allergen?: string;
 }
@@ -204,22 +240,38 @@ export const HOME_POPULAR_MODAL_DATA: Record<string, HomeModalEntry> = {
     img: '/assets/aistudio/real_gold_coins.jpg',
     desc: '中金幣 1 磅約 108 粒（±2 粒）、大金幣 1 磅約 60 粒（±2 粒）、金元寶 1 磅約 67 粒（±2 粒）；另有金花生造型朱古力及袋網金鷹金幣可供查詢訂購。',
   },
+  'mix-candy': {
+    key: 'mix-candy',
+    title: '糖果任揀（散裝獨立包裝糖果）',
+    pack: 'HK$46.00／磅（半磅 HK$23）｜1 磅約 46–80 粒不等',
+    img: '/assets/aistudio/real_candy_wall.jpg',
+    gallery: [
+      { src: '/assets/aistudio/real_candy_wall.jpg', caption: '門市散裝糖果牆實拍（$46／磅・$23／半磅）' },
+      { src: '/assets/aistudio/real_candy_lot100.jpg', caption: 'Lot 100 一百分果汁軟糖（多款果味）' },
+      { src: '/assets/aistudio/real_candy_burger.jpg', caption: '漢堡包軟糖（獨立包裝）' },
+      { src: '/assets/aistudio/real_candy_plum.jpg', caption: '小貝京梅糖（獨立包裝）' },
+      { src: '/assets/aistudio/real_candy_citrus.jpg', caption: '檸檬片糖（彩色包裝）' },
+      { src: '/assets/aistudio/real_candy_baribari.jpg', caption: 'ばりばり條裝汽水餅糖（獨立包裝）' },
+    ],
+    desc: '多款獨立包裝散裝糖果自由任揀，1 磅約 46–80 粒不等（視乎所選糖果大細及重量）。可點選下方縮圖預覽各款實拍糖果！',
+  },
   'gift-bag': {
     key: 'gift-bag',
     title: '賀年零食禮袋（示意圖）',
     pack: '禮袋組合｜按預算配搭',
     img: '/assets/aistudio/real_gift_bag_collage.jpg',
-    desc: '可按每份預算自由配搭角仔、笑口棗、金幣、金花生及金元寶。',
+    desc: '可按每份預算自由配搭角仔、笑口棗、糖果任揀、金幣、金花生及金元寶。',
   },
 };
 
 export const REFERENCE_PRICE_LIST = [
   { name: '角仔（花生芝麻）', price: 'HK$46／磅', note: '1 磅約 33 粒（±2 粒）' },
   { name: '笑口棗', price: 'HK$46／磅', note: '1 磅約 42 粒（±2 粒）' },
+  { name: '糖果任揀（散裝獨立包裝）', price: 'HK$46／磅', note: '1 磅約 46–80 粒不等（半磅 $23）' },
   { name: '中金幣', price: 'HK$68／磅', note: '1 磅約 108 粒（±2 粒）' },
   { name: '大金幣', price: 'HK$68／磅', note: '1 磅約 60 粒（±2 粒）' },
   { name: '金元寶', price: 'HK$68／磅', note: '1 磅約 67 粒（±2 粒）' },
-  { name: '金鷹朱古力（袋裝金幣）', price: 'HK$12／袋', note: '獨立網袋裝，方便按份派發' },
+  { name: '金鷹朱古力（袋裝金幣）', price: 'HK$12／袋', note: '獨立網袋裝（淨重 64.8g）' },
 ];
 
 export const FAQ_ITEMS = [
