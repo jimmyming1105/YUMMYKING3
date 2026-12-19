@@ -230,7 +230,7 @@ export function CatalogPage({
                 {quoteSummaryText}
               </span>
               <span className="font-body text-body-md text-light-on-surface-variant">
-                加入貨單後，直接按綠色「WhatsApp 傳送貨單」即可聯絡店主（唔洗填日期或電郵）
+                加入貨單後，可按「WhatsApp 65361497」直接傳送貨單查詢
               </span>
             </div>
           </div>
@@ -242,7 +242,7 @@ export function CatalogPage({
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#16A34A] hover:bg-[#15803D] text-white font-label text-label-lg transition-colors whitespace-nowrap shadow-sm"
             >
               <WhatsAppLogo className="w-5 h-5 shrink-0" />
-              <span>立即 WhatsApp 傳送貨單</span>
+              <span>WhatsApp 65361497</span>
             </a>
             <button
               type="button"

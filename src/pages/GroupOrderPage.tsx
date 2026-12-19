@@ -242,7 +242,7 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
               索取團體訂購報價
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-              核對好貨單即可直接按綠色「WhatsApp 傳送貨單給店主」按鈕查詢，唔洗填寫活動日期或電郵。
+              核對好貨單即可按「WhatsApp 65361497」查詢；如有需要亦可補充以下資料（聯絡電話／電郵及活動日期均為選填）。
             </p>
           </div>
         </div>
@@ -514,11 +514,11 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                     className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-label-lg transition-colors whitespace-nowrap"
                   >
                     <WhatsAppLogo className="w-5 h-5 shrink-0" />
-                    <span>直接 WhatsApp 傳送貨單給店主</span>
+                    <span>WhatsApp 65361497</span>
                   </a>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  唔洗填日期或電郵，直接按綠色掣即可傳送以上貨單俾店主（6536 1497）。如需要正式報價單，可繼續填寫以下資料：
+                  核對以上貨單後，可直接按「WhatsApp 65361497」傳送查詢。如需要正式報價單，可補充以下資料（電話／電郵及活動日期為選填）：
                 </p>
               </div>
 
@@ -651,7 +651,7 @@ export function GroupOrderPage({ items, onUpdateItems, onNavigate }: GroupOrderP
                   className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm font-label text-label-lg transition-colors whitespace-nowrap"
                 >
                   <WhatsAppLogo className="w-5 h-5 shrink-0" />
-                  <span>一鍵 WhatsApp 傳送貨單給店主</span>
+                  <span>WhatsApp 65361497</span>
                 </a>
                 <button
                   type="submit"
